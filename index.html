@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bowl Picks</title>
+<meta name="claude:search" content="A dark-mode phone tracker for college football bowl season picks against the spread plus a playoff bracket. Shows each game's live or final score, whether the pick is covering, a running points total and the bracket. Also called a bowl pick'em or bowl pool scoreboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bowl Picks">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--card:#111114;--line:#222228;--tx:#f2f2f5;--mu:#8b8b96;--g:#30d158;--r:#ff453a;--y:#ffd60a;--b:#0a84ff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 70px)}
+.top{position:sticky;top:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);padding:14px 16px 10px;border-bottom:1px solid var(--line);z-index:5}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font-size:44px;font-weight:800;letter-spacing:-1px}
+.score span{color:var(--mu);font-size:15px}
+.sub{color:var(--mu);font-size:13px;margin-top:2px;display:flex;justify-content:space-between}
+.tabs{display:flex;gap:8px;margin-top:10px}
+.tabs button{flex:1;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:10px;padding:9px 0;font-size:15px;font-weight:600}
+.tabs button.on{color:#000;background:var(--tx)}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:18px 16px 8px}
+.g{display:flex;align-items:center;gap:12px;margin:0 12px 8px;background:var(--card);border-radius:14px;padding:12px 14px;border-left:5px solid var(--line)}
+.g.win{border-color:var(--g)}.g.lose{border-color:var(--r)}.g.push{border-color:var(--y)}.g.live{border-color:var(--b)}
+.pk{flex:1;min-width:0}
+.pk .t{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .o{color:var(--mu);font-size:13px;margin-top:2px}
+.rt{text-align:right;white-space:nowrap}
+.rt .s{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.rt .m{font-size:13px;margin-top:2px;color:var(--mu)}
+.win .m.k,.c-g{color:var(--g)}.lose .m.k,.c-r{color:var(--r)}.push .m.k,.c-y{color:var(--y)}.live .m.k{color:var(--b)}
+.pts{min-width:30px;text-align:center;font-weight:800;font-size:17px;color:var(--mu)}
+.rd{margin:0 12px 8px;background:var(--card);border-radius:14px;padding:6px 14px}
+.br{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.br:last-child{border:0}
+.br .n{font-weight:700;font-size:18px}.br .d{color:var(--mu);font-size:13px;margin-top:2px}
+.note{color:var(--mu);font-size:13px;padding:14px 16px;text-align:center}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:6px;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="score"><b id="tot">0</b><span id="rec"></span></div>
+  <div class="sub"><span id="sub"></span><span id="upd"></span></div>
+  <div class="tabs"><button id="t1" class="on">Games</button><button id="t2">Bracket</button></div>
+</div>
+<div id="v1"></div>
+<div id="v2" class="hide"></div>
+<p class="note" id="foot"></p>
+<script type="application/json" id="picks">
+{"games":[
+["Kennesaw State",6.5,"Tulsa","2026-12-15",0],["Buffalo",11.5,"North Texas","2026-12-15",0],
+["South Alabama",4,"Fresno State","2026-12-16",0],["UConn",-3,"Florida Atlantic","2026-12-18",0],
+["Alabama",-13.5,"Cincinnati","2026-12-18",0],["Indiana",1.5,"BYU","2026-12-18",1],
+["Tennessee",-4,"Iowa","2026-12-19",1],["Texas",-20.5,"Boise State","2026-12-19",1],
+["Texas Tech",7,"Miami","2026-12-19",1],["Middle Tennessee",4.5,"App State","2026-12-21",0],
+["Texas State",-12.5,"Western Michigan","2026-12-21",0],["Miami (OH)",3,"Delaware","2026-12-22",0],
+["Georgia Southern",-3.5,"Toledo","2026-12-22",0],["Washington",-5.5,"Arizona State","2026-12-22",0],
+["Jacksonville State",-2.5,"Louisiana","2026-12-23",0],["UTSA",7.5,"Air Force","2026-12-23",0],
+["Stanford",2.5,"Oregon State","2026-12-23",0],["Liberty",-3,"New Mexico","2026-12-23",0],
+["Wyoming",-2.5,"Tulane","2026-12-24",0],["San Diego State",2.5,"UNLV","2026-12-24",0],
+["Virginia",1.5,"Northwestern","2026-12-26",0],["James Madison",-3.5,"Pittsburgh","2026-12-26",0],
+["North Carolina",-6.5,"Illinois","2026-12-26",0],["Central Michigan",2.5,"Marshall","2026-12-26",0],
+["UCF",-3.5,"Minnesota","2026-12-26",0],["Army",3.5,"Virginia Tech","2026-12-28",0],
+["Arizona",-4.5,"Duke","2026-12-28",0],["East Carolina",12.5,"South Carolina","2026-12-29",0],
+["Clemson",-1.5,"Oklahoma State","2026-12-29",0],["Oregon",-4,"Houston","2026-12-29",0],
+["Auburn",-7.5,"Louisville","2026-12-30",0],["Kentucky",-3,"Penn State","2026-12-30",0],
+["Florida",-3,"Nebraska","2026-12-31",0],["UCLA",-4.5,"SMU","2026-12-31",0],
+["USC",-1.5,"Ole Miss","2026-12-31",0],["Baylor",3,"Missouri","2026-12-31",0],
+["Oklahoma",-4,"Wisconsin","2027-01-02",0],["Louisiana Tech",3,"Memphis","2027-01-02",0],
+["North Dakota State",-10,"Ohio","2027-01-02",0],["LSU",-6.5,"Iowa State","2027-01-02",0]],
+"qf":[["Texas","Wake Forest"],["Georgia","Georgia"],["Notre Dame","Notre Dame"],["Utah","Utah"]],
+"sf":["Georgia","Notre Dame"],"champ":"Georgia","tie":52}
+</script>
+<script>
+const P=JSON.parse(document.getElementById('picks').textContent);
+let EV=[],src="",stamp=null;
+const $=id=>document.getElementById(id);
+const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100&dates=";
+const DATES=["20261215","20261216","20261218","20261219","20261221","20261222","20261223","20261224","20261226","20261228","20261229","20261230","20261231","20270101","20270102","20270114","20270115","20270125"];
+const norm=e=>{const c=e.competitions[0].competitors,f=h=>{const x=c.find(z=>z.homeAway===h);return[x.team.location||x.team.displayName,+x.score||0,!!x.winner]};
+ return{d:e.date,s:e.status.type.state,det:e.status.type.shortDetail,a:f("away"),h:f("home")}};
+async function load(){
+  try{
+    const rs=await Promise.all(DATES.map(d=>fetch(ESPN+d).then(r=>r.json())));
+    const ev=[];rs.forEach(r=>(r.events||[]).forEach(e=>ev.push(norm(e))));
+    if(ev.length){EV=ev;stamp=Date.now();try{localStorage.setItem("bp",JSON.stringify({t:stamp,ev}))}catch(e){}}
+  }catch(e){
+    if(!EV.length)try{const c=JSON.parse(localStorage.getItem("bp"));EV=c.ev;stamp=c.t}catch(x){}
+  }
+  src=stamp?"Updated "+ago(stamp):"no score data";render();
+}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago"};
+const teams=e=>[e.a[0],e.h[0]];
+const find=(x,y)=>EV.find(e=>teams(e).includes(x)&&teams(e).includes(y));
+const side=(e,t)=>e.a[0]===t?e.a:e.h;
+const other=(e,t)=>e.a[0]===t?e.h:e.a;
+const fmtT=d=>new Date(d).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"});
+const fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
+const sg=n=>n>0?"+"+n:""+n;
+function grade(g){
+  const [t,sp,o]=g, e=find(t,o);
+  if(!e||e.s==="pre")return{st:"pre",e};
+  const m=side(e,t)[1]-other(e,t)[1]+sp;
+  return{st:e.s==="post"?"post":"in",e,m,res:m>0?"win":m<0?"lose":"push"};
+}
+function render(){
+  let tot=0,w=0,p=0,l=0,pend=0,maxLeft=0;
+  const rows=P.games.map((g,i)=>({g,i,r:grade(g)}));
+  rows.forEach(({r})=>{if(r.st==="post"){if(r.res==="win"){tot+=2;w++}else if(r.res==="push"){tot+=1;p++}else l++}else{pend++;maxLeft+=2}});
+  const B=bracket();tot+=B.pts;
+  $("tot").textContent=tot;
+  $("rec").textContent="pts · "+w+"-"+l+(p?"-"+p:"")+" ATS";
+  $("sub").textContent=pend+" games left · up to "+(maxLeft+B.left)+" more pts";
+  $("upd").textContent=src?src:"no score data";
+  const live=rows.filter(x=>x.r.st==="in"),up=rows.filter(x=>x.r.st==="pre"),fin=rows.filter(x=>x.r.st==="post");
+  const card=({g,r},mode)=>{
+    const [t,sp,o,d,po]=g,e=r.e;
+    let rt,cls="";
+    if(r.st==="pre"){rt='<div class="s">'+(e?fmtT(e.d):fmtD(d))+'</div>'}
+    else{const a=side(e,t),b=other(e,t);
+      const verb=r.res==="win"?"COVERED":r.res==="lose"?"MISSED":"PUSH";
+      const lv=r.res==="win"?"Covering":r.res==="lose"?"Not covering":"Push";
+      cls=r.st==="in"?"live":r.res;
+      rt='<div class="s">'+a[1]+'–'+b[1]+'</div><div class="m k">'+(r.st==="post"?verb:'<span class="live-dot"></span>'+lv)+' · '+(r.m>0?"+":"")+r.m+'</div><div class="m">'+(r.st==="in"?e.det:"Final")+'</div>'}
+    const pts=r.st==="post"?(r.res==="win"?2:r.res==="push"?1:0):"";
+    return '<div class="g '+cls+'"><div class="pk"><div class="t">'+esc(t)+' '+sg(sp)+'</div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div><div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+  const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
+  $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
+  $("v2").innerHTML=B.html;
+  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts.";
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
+function bracket(){
+  let pts=0,left=0,html="";
+  const line=(name,d,pt,ok)=>'<div class="br"><div><div class="n">'+esc(name)+'</div><div class="d">'+d+'</div></div><div class="pts '+(ok===true?"c-g":ok===false?"c-r":"")+'" style="font-size:20px">'+(ok===true?"+"+pt:ok===false?"0":pt+" pts")+'</div></div>';
+  // QF
+  let h="";
+  P.qf.forEach(([pick,key])=>{
+    const e=EV.find(x=>x.s&&teams(x).includes(key)&&x.d>="2026-12-30"&&x.d<"2027-01-03");
+    let d="Waiting",ok=null;
+    if(e){const w=e.s==="post"?(e.a[2]?e.a[0]:e.h[0]):null;
+      if(w){ok=w===pick;d=w+" won"}
+      else if(e.s==="in"){const a=e.a,b=e.h;d='<span class="live-dot"></span>'+esc(a[0])+" "+a[1]+" – "+esc(b[0])+" "+b[1]}
+      else d=(e.a[0]==="TBD"||e.h[0]==="TBD"?"vs TBD · ":esc(teams(e).join(" vs "))+" · ")+fmtT(e.d)}
+    if(ok===null&&lostBefore(pick)){ok=false;d="Eliminated"}
+    if(ok)pts+=2;if(ok===null)left+=2;
+    h+=line(pick,d,2,ok)});
+  html+="<h2>Quarterfinals · 2 pts</h2><div class='rd'>"+h+"</div>";
+  // SF
+  const sfEv=EV.filter(x=>x.d>="2027-01-14"&&x.d<"2027-01-17");
+  h="";
+  P.sf.forEach(pick=>{
+    const e=sfEv.find(x=>teams(x).includes(pick));let d="Waiting",ok=null;
+    if(e&&e.s==="post"){ok=side(e,pick)[2];d=ok?"Won":"Lost"}
+    else if(e&&e.s==="in")d='<span class="live-dot"></span>'+e.a[0]+" "+e.a[1]+" – "+e.h[0]+" "+e.h[1];
+    else if(lostBefore(pick)){ok=false;d="Eliminated"}
+    if(ok)pts+=3;if(ok===null)left+=3;
+    h+=line(pick,d,3,ok)});
+  html+="<h2>Semifinals · 3 pts</h2><div class='rd'>"+h+"</div>";
+  // Champ
+  const ch=EV.find(x=>x.d>="2027-01-25"&&x.d<"2027-01-27"&&x.s==="post");
+  const cp=P.champ;let d="Waiting",ok=null;
+  if(ch){ok=side(ch,cp)[2];d=ok?"Champion":"Lost"}
+  else if(lostBefore(cp)){ok=false;d="Eliminated"}
+  if(ok)pts+=6;if(ok===null)left+=6;
+  html+="<h2>Champion · 6 pts</h2><div class='rd'>"+line(cp,d,6,ok)+"</div>";
+  return{pts,left,html};
+}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
+function tab(n){$("v1").classList.toggle("hide",n!==1);$("v2").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+render();load();setInterval(load,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
