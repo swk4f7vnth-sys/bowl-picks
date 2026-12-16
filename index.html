@@ -40,9 +40,11 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .g.win{box-shadow:0 0 12px rgba(48,209,88,.25);background:linear-gradient(135deg,rgba(48,209,88,.12),#111116)}.g.lose{border-color:#1f1f27;opacity:.8}.g.push{background:linear-gradient(135deg,rgba(255,214,10,.1),#111116)}.g.live{background:linear-gradient(135deg,rgba(10,132,255,.16),#111116);box-shadow:0 0 18px rgba(10,132,255,.2)}
 .g.win{border-color:var(--g)}.g.push{border-color:var(--y)}.g.live{border-color:var(--b)}
 .pk{flex:1;min-width:0}
-.pk .t{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .t{font-size:18px;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.pk .t .n{min-width:0;overflow-wrap:anywhere;line-height:1.15}
+.pk .t .sp{flex:none;color:#fff;background:rgba(255,255,255,.1);border-radius:8px;padding:1px 7px;font-size:16px}
 .pk .o{color:var(--mu);font-size:13px;margin-top:2px}
-.rt{text-align:right;white-space:nowrap}
+.rt{text-align:right;white-space:nowrap;flex:none}
 .rt .s{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .rt .m{font-size:13px;margin-top:2px;color:var(--mu)}
 .win .m.k,.c-g{color:var(--g)}.lose .m.k,.c-r{color:var(--r)}.push .m.k,.c-y{color:var(--y)}.live .m.k{color:var(--b)}
@@ -161,7 +163,7 @@ function render(){
     let cp="";
     if(r.st==="in"){const a=side(e,t),b=other(e,t),pr=coverProb(e,a[1]-b[1],sp),pc=Math.max(1,Math.min(99,Math.round(pr*100))),hue=Math.round(pr*120);
       cp='<div><div class="cp" style="--cc:hsl('+hue+' 85% 50%)">'+pc+'%</div><div class="cl">cover</div></div>'}
-    return '<div class="g '+cls+'"><div class="pk"><div class="t">'+esc(t)+' '+sg(sp)+'</div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+    return '<div class="g '+cls+'"><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
