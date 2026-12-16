@@ -64,9 +64,16 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .orb .w.b{opacity:.45;animation-duration:11s;animation-direction:reverse}
 .orb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.meterc{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 55%,transparent) 0,color-mix(in srgb,var(--cc) 30%,transparent) var(--p),#0e0e14 var(--p))!important;position:relative;overflow:hidden}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+@property --cc{syntax:"<color>";inherits:true;initial-value:#888}
+.meterc{transition:--p 1.6s cubic-bezier(.22,1,.36,1),--cc 1.6s;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 55%,transparent) 0,color-mix(in srgb,var(--cc) 30%,transparent) var(--p),#0e0e14 var(--p))!important;position:relative;overflow:hidden}
 .meterc::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--cc);box-shadow:0 0 14px 3px var(--cc)}
+.meterc::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--p);background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:60% 100%;background-repeat:no-repeat;animation:shim 3.2s ease-in-out infinite;z-index:0}
+@keyframes shim{from{background-position:-80% 0}to{background-position:180% 0}}
+.meterc::after{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 22px 7px var(--cc);opacity:.75}}
 .meterc>*{position:relative;z-index:1}
+.big{transition:color 1s}
 .big{font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;text-align:center;min-width:64px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .big small{font-size:20px;letter-spacing:0}
 .cl{font-size:10px;color:var(--mu);text-align:center;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
@@ -141,6 +148,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
+const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
 function grade(g){
   const [t,sp,o]=g, e=find(t,o);
@@ -150,6 +158,7 @@ function grade(g){
 }
 function render(){
   let tot=0,w=0,p=0,l=0,pend=0,maxLeft=0;
+  PEND=[];
   const rows=P.games.map((g,i)=>({g,i,r:grade(g)}));
   rows.forEach(({r})=>{if(r.st==="post"){if(r.res==="win"){tot+=2;w++}else if(r.res==="push"){tot+=1;p++}else l++}else{pend++;maxLeft+=2}});
   const B=bracket();tot+=B.pts;
@@ -160,7 +169,7 @@ function render(){
   $("sub").textContent=pend+" games left · up to "+(maxLeft+B.left)+" more pts";
   $("upd").textContent=src?src:"no score data";
   const live=rows.filter(x=>x.r.st==="in"),up=rows.filter(x=>x.r.st==="pre"),fin=rows.filter(x=>x.r.st==="post");
-  const card=({g,r},mode)=>{
+  const card=({g,i,r},mode)=>{
     const [t,sp,o,d,po]=g,e=r.e;
     let rt,cls="";
     if(r.st==="pre"){rt='<div class="s">'+(e?fmtT(e.d):fmtD(d))+'</div>'}
@@ -173,12 +182,16 @@ function render(){
     let cp="",meter="";
     if(r.st==="in"){const a=side(e,t),b=other(e,t),pr=coverProb(e,a[1]-b[1],sp),pc=Math.max(1,Math.min(99,Math.round(pr*100))),hue=Math.round(pr*120);
       cp='<div class="big" style="color:hsl('+hue+' 90% 58%)">'+pc+'<small>%</small><div class="cl">to cover</div></div>';
-      meter=' style="--cc:hsl('+hue+' 85% 45%);--p:'+pc+'%"'}
+      const st=LAST[i]===undefined?{p:0,h:hue}:LAST[i];PEND.push([i,pc,hue]);meter=' data-i="'+i+'" style="--cc:hsl('+st.h+' 85% 45%);--p:'+st.p+'%"'}
     return '<div class="g '+cls+(meter?' meterc':'')+'"'+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
-  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts. v4";
+  const anim=PEND;PEND=[];
+  requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(([i,pc,hue])=>{
+    const el=document.querySelector('.meterc[data-i="'+i+'"]');LAST[i]={p:pc,h:hue};
+    if(el){el.style.setProperty("--p",pc+"%");el.style.setProperty("--cc","hsl("+hue+" 85% 45%)")}})));
+  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts. v5";
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
