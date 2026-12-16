@@ -55,12 +55,13 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:6px;animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}
 .hide{display:none}
+.cp{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;border:3px solid var(--cc);background:rgba(0,0,0,.35);box-shadow:0 0 12px var(--cc)}
+.cl{font-size:10px;color:var(--mu);text-align:center;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="hero">
-    <div class="ringwrap"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle id="arc" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div class="rp"><b id="pct">–</b><small>win</small></div></div>
     <div class="hl"><div class="pl">Points</div><b id="tot">0</b><div id="rec"></div><div class="bar"><i id="bar"></i></div></div>
   </div>
   <div class="sub"><span id="sub"></span><span id="upd"></span></div>
@@ -101,7 +102,7 @@ const $=id=>document.getElementById(id);
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100&dates=";
 const DATES=["20261215","20261216","20261218","20261219","20261221","20261222","20261223","20261224","20261226","20261228","20261229","20261230","20261231","20270101","20270102","20270114","20270115","20270125"];
 const norm=e=>{const c=e.competitions[0].competitors,f=h=>{const x=c.find(z=>z.homeAway===h);return[x.team.location||x.team.displayName,+x.score||0,!!x.winner]};
- return{d:e.date,s:e.status.type.state,det:e.status.type.shortDetail,a:f("away"),h:f("home")}};
+ return{d:e.date,s:e.status.type.state,det:e.status.type.shortDetail,p:e.status.period||0,c:e.status.clock||0,a:f("away"),h:f("home")}};
 async function load(){
   try{
     const rs=await Promise.all(DATES.map(d=>fetch(ESPN+d).then(r=>r.json())));
@@ -119,6 +120,14 @@ const side=(e,t)=>e.a[0]===t?e.a:e.h;
 const other=(e,t)=>e.a[0]===t?e.h:e.a;
 const fmtT=d=>new Date(d).toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"});
 const fmtD=s=>new Date(s+"T12:00:00").toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+function coverProb(e,m,sp){
+  let f=e.p>4?.99:Math.min(.995,Math.max(0,((e.p-1)*900+(900-e.c))/3600));
+  if(e.det&&/Half/i.test(e.det))f=.5;
+  const sd=16*Math.sqrt(1-f);
+  return Phi((m+f*sp)/sd);
+}
 const sg=n=>n>0?"+"+n:""+n;
 function grade(g){
   const [t,sp,o]=g, e=find(t,o);
@@ -132,13 +141,8 @@ function render(){
   rows.forEach(({r})=>{if(r.st==="post"){if(r.res==="win"){tot+=2;w++}else if(r.res==="push"){tot+=1;p++}else l++}else{pend++;maxLeft+=2}});
   const B=bracket();tot+=B.pts;
   $("tot").textContent=tot;
-  const dec=w+l+p,pc=dec?Math.round((w+p/2)/dec*100):null;
-  $("pct").textContent=pc===null?"–":pc+"%";
-  const arc=$("arc"),rc=pc===null?"#555":pc>=60?"#30d158":pc>=45?"#ffd60a":"#ff453a";
-  arc.style.setProperty("--rc",rc);arc.parentNode.parentNode.style.setProperty("--rc",rc);
-  arc.setAttribute("stroke-dashoffset",263.9*(1-(pc||0)/100));
+  const dec=w+l+p;
   $("rec").textContent=w+"-"+l+(p?"-"+p:"")+" against the spread";
-  $("rec").style.color=rc==="#555"?"var(--mu)":rc;
   $("bar").style.width=(dec/P.games.length*100)+"%";
   $("sub").textContent=pend+" games left · up to "+(maxLeft+B.left)+" more pts";
   $("upd").textContent=src?src:"no score data";
@@ -153,7 +157,10 @@ function render(){
       cls=r.st==="in"?"live":r.res;
       rt='<div class="s">'+a[1]+'–'+b[1]+'</div><div class="m k">'+(r.st==="post"?verb:'<span class="live-dot"></span>'+lv)+' · '+(r.m>0?"+":"")+r.m+'</div><div class="m">'+(r.st==="in"?e.det:"Final")+'</div>'}
     const pts=r.st==="post"?(r.res==="win"?2:r.res==="push"?1:0):"";
-    return '<div class="g '+cls+'"><div class="pk"><div class="t">'+esc(t)+' '+sg(sp)+'</div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div><div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+    let cp="";
+    if(r.st==="in"){const a=side(e,t),b=other(e,t),pr=coverProb(e,a[1]-b[1],sp),pc=Math.max(1,Math.min(99,Math.round(pr*100))),hue=Math.round(pr*120);
+      cp='<div><div class="cp" style="--cc:hsl('+hue+' 85% 50%)">'+pc+'%</div><div class="cl">cover</div></div>'}
+    return '<div class="g '+cls+'"><div class="pk"><div class="t">'+esc(t)+' '+sg(sp)+'</div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
