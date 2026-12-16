@@ -58,6 +58,28 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .note{color:var(--mu);font-size:13px;padding:14px 16px;text-align:center}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:6px;animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}
+.tap{cursor:pointer}.tap:active{transform:scale(.985)}
+.dv{position:fixed;inset:0;background:#000;overflow-y:auto;z-index:50;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 30px);-webkit-overflow-scrolling:touch}
+.dv .bar2{position:sticky;top:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);z-index:3}
+.dv .bar2 button,.dv .bar2 a{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:700;text-decoration:none}
+.sb{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:4px;width:34%;text-align:center}
+.tm img{width:54px;height:54px;object-fit:contain}.tm span{font-size:13px;color:var(--mu);font-weight:600}
+.tm b{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums}
+.mid{text-align:center;font-size:14px;color:var(--mu);font-weight:700}
+.mid .poss{color:#fff;font-size:13px;margin-top:6px}
+.pickbar{margin:10px 14px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.field{margin:10px 10px 0;border-radius:14px;overflow:hidden;border:1px solid #1d3a28}
+.field svg{display:block;width:100%;height:auto}
+.dd{margin:8px 14px 0;text-align:center;font-weight:800;font-size:18px}
+.wp{margin:14px 14px 0;background:var(--card);border-radius:14px;padding:10px 12px 8px;border:1px solid var(--line)}
+.wp small{color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.plays{margin:6px 12px 0}
+.pl2{display:flex;gap:10px;padding:11px 12px;margin-bottom:6px;border-radius:12px;background:var(--card);font-size:15px;border-left:4px solid #26262e}
+.pl2.sc{border-left-color:var(--g);background:linear-gradient(90deg,rgba(48,209,88,.14),var(--card))}
+.pl2.to{border-left-color:var(--r)}
+.pl2 .c{flex:none;width:58px;color:var(--mu);font-size:12px;font-weight:700;line-height:1.35}
+.pl2 .x{flex:1;min-width:0}.pl2 .x i{display:block;font-style:normal;color:var(--mu);font-size:12px;margin-top:3px}
 .hide{display:none}
 .orb{position:relative;width:56px;height:56px;border-radius:50%;border:2px solid var(--cc);overflow:hidden;background:#0a0a0f;box-shadow:0 0 14px var(--cc);flex:none}
 .orb .w{position:absolute;left:-25%;width:150%;height:150%;top:calc(100% - var(--h) - 9%);border-radius:40%;background:var(--cc);opacity:.75;animation:spin 7s linear infinite}
@@ -89,6 +111,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 </div>
 <div id="v1"></div>
 <div id="v2" class="hide"></div>
+<div id="dv" class="dv hide"></div>
 <p class="note" id="foot"></p>
 <script type="application/json" id="picks">
 {"games":[
@@ -122,7 +145,7 @@ const $=id=>document.getElementById(id);
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=100&dates=";
 const DATES=["20261215","20261216","20261218","20261219","20261221","20261222","20261223","20261224","20261226","20261228","20261229","20261230","20261231","20270101","20270102","20270114","20270115","20270125"];
 const norm=e=>{const c=e.competitions[0].competitors,f=h=>{const x=c.find(z=>z.homeAway===h);return[x.team.location||x.team.displayName,+x.score||0,!!x.winner]};
- return{d:e.date,s:e.status.type.state,det:e.status.type.shortDetail,p:e.status.period||0,c:e.status.clock||0,a:f("away"),h:f("home")}};
+ return{id:e.id,d:e.date,s:e.status.type.state,det:e.status.type.shortDetail,p:e.status.period||0,c:e.status.clock||0,a:f("away"),h:f("home")}};
 async function load(){
   try{
     const rs=await Promise.all(DATES.map(d=>fetch(ESPN+d).then(r=>r.json())));
@@ -148,7 +171,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v7";
+const VER="v8";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -187,7 +210,7 @@ function render(){
     if(r.st==="in"){const a=side(e,t),b=other(e,t),pr=coverProb(e,a[1]-b[1],sp),pc=Math.max(1,Math.min(99,Math.round(pr*100))),hue=Math.round(pr*120);
       cp='<div class="big" style="color:hsl('+hue+' 90% 58%)">'+pc+'<small>%</small><div class="cl">to cover</div></div>';
       const st=LAST[i]===undefined?{p:0,h:hue}:LAST[i];PEND.push([i,pc,hue]);meter=' data-i="'+i+'" style="--cc:hsl('+st.h+' 85% 45%);--p:'+st.p+'%"'}
-    return '<div class="g '+cls+(meter?' meterc':'')+'"'+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+    return '<div class="g '+cls+(meter?' meterc':'')+(e&&e.id&&r.st!=="pre"?' tap':'')+'"'+(e&&e.id&&r.st!=="pre"?' data-gid="'+e.id+'" data-gi="'+i+'"':'')+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
@@ -235,6 +258,69 @@ function bracket(){
   html+="<h2>Champion · 6 pts</h2><div class='rd'>"+line(cp,d,6,ok)+"</div>";
   return{pts,left,html};
 }
+
+// ---------- game detail ----------
+const SUM="https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=";
+let DG=null,DT=null;
+const logo=(u)=>u?String(u).replace("/500/","/500-dark/"):"";
+function openGame(id,gi){DG={id,gi};$("dv").classList.remove("hide");$("dv").innerHTML='<div class="bar2"><button id="bk">‹ Back</button><span style="color:var(--mu);font-size:13px">Loading…</span></div>';$("bk").onclick=closeGame;document.body.style.overflow="hidden";pollGame()}
+function closeGame(){DG=null;clearTimeout(DT);$("dv").classList.add("hide");document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&DG)closeGame()});
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest(".tap");if(g&&!DG)openGame(g.dataset.gid,+g.dataset.gi)});
+async function pollGame(){
+  clearTimeout(DT);const my=DG;if(!my)return;
+  try{const d=await (await fetch(SUM+my.id,{cache:"no-store"})).json();if(DG!==my)return;drawGame(d)}catch(e){if(DG===my&&!$("dv").querySelector(".sb"))$("dv").innerHTML+='<p class="note">Could not load play-by-play. Pull to retry.</p>'}
+  if(DG===my)DT=setTimeout(pollGame,10000);
+}
+function drawGame(d){
+  const comp=d.header.competitions[0],st=comp.status.type,T={};
+  comp.competitors.forEach(c=>{T[c.id]={id:c.id,ha:c.homeAway,name:c.team.shortDisplayName||c.team.displayName,ab:c.team.abbreviation,col:"#"+(c.team.color||"444444"),logo:logo((c.team.logos&&c.team.logos[0]||{}).href),score:c.score}});
+  const away=Object.values(T).find(t=>t.ha==="away"),home=Object.values(T).find(t=>t.ha==="home");
+  let plays=[];const dr=d.drives||{};(dr.previous||[]).concat(dr.current?[dr.current]:[]).forEach(x=>(x.plays||[]).forEach(p=>plays.push(Object.assign({drv:x.id},p))));
+  plays.sort((a,b)=>(+a.sequenceNumber||0)-(+b.sequenceNumber||0));
+  const live=st.state==="in",last=[...plays].reverse().find(p=>p.end&&p.end.yardsToEndzone!=null&&p.end.team);
+  const sit=live&&last?last.end:null,off=sit?T[sit.team.id]:null;
+  // pick bar
+  const g=P.games[DG.gi],pk=gradeFor(g);
+  let pick='';
+  if(pk&&pk.st!=="pre"){const live2=pk.st==="in",cl=pk.res==="win"?"c-g":pk.res==="lose"?"c-r":"c-y";
+    pick='<div class="pickbar"><span>Your pick: '+esc(g[0])+' '+sg(g[1])+'</span><span class="'+cl+'">'+(live2?(pk.res==="win"?"Covering":pk.res==="lose"?"Not covering":"Push"):(pk.res==="win"?"COVERED":pk.res==="lose"?"MISSED":"PUSH"))+' · '+(pk.m>0?"+":"")+pk.m+'</span></div>'}
+  // field
+  const X=y=>y; // field coords: 0..120 wide, endzones 10 each
+  let f='<svg viewBox="0 0 120 56" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="56" fill="#0c2e1a"/>';
+  f+='<rect width="10" height="56" fill="'+away.col+'"/><rect x="110" width="10" height="56" fill="'+home.col+'"/>';
+  for(let i=0;i<10;i++)f+='<rect x="'+(10+i*10)+'" width="10" height="56" fill="'+(i%2?"#0f3820":"#0c2e1a")+'"/>';
+  for(let i=1;i<10;i++)f+='<line x1="'+(10+i*10)+'" x2="'+(10+i*10)+'" y1="0" y2="56" stroke="rgba(255,255,255,.28)" stroke-width=".4"/>';
+  for(let i=1;i<=9;i++){const n=i<=5?i*10:(10-i)*10;f+='<text x="'+(10+i*10)+'" y="10" fill="rgba(255,255,255,.35)" font-size="4" text-anchor="middle" font-weight="700">'+n+'</text><text x="'+(10+i*10)+'" y="53.5" fill="rgba(255,255,255,.35)" font-size="4" text-anchor="middle" font-weight="700">'+n+'</text>'}
+  f+='<text transform="translate(6.5 28) rotate(-90)" fill="#fff" font-size="7" font-weight="900" text-anchor="middle" opacity=".9">'+esc(away.ab)+'</text><text transform="translate(113.5 28) rotate(90)" fill="#fff" font-size="7" font-weight="900" text-anchor="middle" opacity=".9">'+esc(home.ab)+'</text>';
+  let dd="";
+  if(sit&&off){
+    const right=off.id===away.id,bx=right?10+(100-sit.yardsToEndzone):10+sit.yardsToEndzone,fx=right?bx+(sit.distance||0):bx-(sit.distance||0);
+    // drive trail
+    const dp=plays.filter(p=>p.drv===last.drv&&p.start&&p.start.yardsToEndzone!=null);
+    if(dp.length){const s0=dp[0].start,sx=right?10+(100-s0.yardsToEndzone):10+s0.yardsToEndzone;
+      f+='<rect x="'+Math.min(sx,bx)+'" y="20" width="'+Math.abs(bx-sx)+'" height="16" fill="'+off.col+'" opacity=".45" rx="2"/><line x1="'+sx+'" x2="'+bx+'" y1="28" y2="28" stroke="#fff" stroke-width=".8" stroke-dasharray="2 1.4" opacity=".8"/>'}
+    if(sit.down&&sit.down<=4&&fx>10&&fx<110)f+='<line x1="'+fx+'" x2="'+fx+'" y1="0" y2="56" stroke="#ffd60a" stroke-width="1"/>';
+    f+='<line x1="'+bx+'" x2="'+bx+'" y1="0" y2="56" stroke="#0a84ff" stroke-width=".9"/>';
+    f+='<g transform="translate('+bx+' 28) rotate('+(right?0:180)+')"><ellipse rx="3.6" ry="2.3" fill="#8b4a1f" stroke="#fff" stroke-width=".5"><animate attributeName="rx" values="3.6;4.4;3.6" dur="1.4s" repeatCount="indefinite"/></ellipse><line x1="-1.6" x2="1.6" stroke="#fff" stroke-width=".4"/></g>';
+    dd=(sit.downDistanceText||"")}
+  f+='</svg>';
+  // win prob
+  let wp="";const w=d.winprobability||[];
+  if(w.length>2){const pts=w.map((v,i)=>[i/(w.length-1)*300,50-(v.homeWinPercentage*100)*.46-2]),path=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" "),lastp=w[w.length-1].homeWinPercentage;
+    wp='<div class="wp"><small>Win probability (straight up)</small><svg viewBox="0 0 300 52" style="width:100%;display:block;margin-top:4px"><line x1="0" x2="300" y1="25" y2="25" stroke="#2a2a32" stroke-dasharray="3 3"/><path d="'+path+' L300 50 L0 50Z" fill="'+home.col+'" opacity=".25"/><path d="'+path+'" fill="none" stroke="#fff" stroke-width="1.6"/></svg><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:2px"><span>'+esc(home.name)+' '+Math.round(lastp*100)+'%</span><span>'+esc(away.name)+' '+Math.round((1-lastp)*100)+'%</span></div></div>'}
+  // plays list
+  const L=plays.slice().reverse().filter(p=>p.text).slice(0,120).map(p=>{
+    const q=p.period?("Q"+p.period.number):"",ck=p.clock?p.clock.displayValue:"";
+    const sc=p.scoringPlay,to=p.isTurnover;const dd2=p.start&&p.start.shortDownDistanceText&&p.start.possessionText?p.start.shortDownDistanceText+" · "+p.start.possessionText:"";
+    return '<div class="pl2'+(sc?' sc':to?' to':'')+'"><div class="c">'+q+'<br>'+esc(ck)+'</div><div class="x">'+esc(p.text)+(dd2?'<i>'+esc(dd2)+'</i>':'')+'</div></div>'}).join("");
+  const sbHtml='<div class="sb"><div class="tm"><img src="'+esc(away.logo)+'" alt=""><span>'+esc(away.name)+'</span><b>'+esc(away.score)+'</b></div><div class="mid">'+esc(st.shortDetail||st.detail)+(off?'<div class="poss">'+esc(off.ab)+' ball</div>':'')+'</div><div class="tm"><img src="'+esc(home.logo)+'" alt=""><span>'+esc(home.name)+'</span><b>'+esc(home.score)+'</b></div></div>';
+  const keep=$("dv").scrollTop;
+  $("dv").innerHTML='<div class="bar2"><button id="bk">‹ Back</button><span style="color:var(--mu);font-size:12px">'+(live?'<span class="live-dot"></span>Live · updates every 10s':'Final')+'</span><a href="https://www.espn.com/college-football/game/_/gameId/'+esc(DG.id)+'" target="_blank" rel="noopener">ESPN ↗</a></div>'+sbHtml+pick+'<div class="field">'+f+'</div>'+(dd?'<div class="dd">'+esc(dd)+'</div>':(live?'<div class="dd" style="color:var(--mu);font-size:14px">Waiting for next snap…</div>':''))+wp+'<h2>Play by play</h2><div class="plays">'+(L||'<p class="note">No plays yet.</p>')+'</div>';
+  $("bk").onclick=closeGame;$("dv").scrollTop=keep;
+}
+function gradeFor(g){try{return grade(g)}catch(e){return null}}
+
 $("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
 function tab(n){$("v1").classList.toggle("hide",n!==1);$("v2").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
 render();load();setInterval(load,60000);
