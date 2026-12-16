@@ -171,7 +171,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v8";
+const VER="v9";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -277,6 +277,7 @@ function drawGame(d){
   comp.competitors.forEach(c=>{T[c.id]={id:c.id,ha:c.homeAway,name:c.team.shortDisplayName||c.team.displayName,ab:c.team.abbreviation,col:"#"+(c.team.color||"444444"),logo:logo((c.team.logos&&c.team.logos[0]||{}).href),score:c.score}});
   const away=Object.values(T).find(t=>t.ha==="away"),home=Object.values(T).find(t=>t.ha==="home");
   let plays=[];const dr=d.drives||{};(dr.previous||[]).concat(dr.current?[dr.current]:[]).forEach(x=>(x.plays||[]).forEach(p=>plays.push(Object.assign({drv:x.id},p))));
+  {const seen=new Set();plays=plays.filter(p=>{const k=p.id||(p.sequenceNumber+'|'+p.text);if(seen.has(k))return false;seen.add(k);return true})}
   plays.sort((a,b)=>(+a.sequenceNumber||0)-(+b.sequenceNumber||0));
   const live=st.state==="in",last=[...plays].reverse().find(p=>p.end&&p.end.yardsToEndzone!=null&&p.end.team);
   const sit=live&&last?last.end:null,off=sit?T[sit.team.id]:null;
@@ -302,7 +303,9 @@ function drawGame(d){
       f+='<rect x="'+Math.min(sx,bx)+'" y="20" width="'+Math.abs(bx-sx)+'" height="16" fill="'+off.col+'" opacity=".45" rx="2"/><line x1="'+sx+'" x2="'+bx+'" y1="28" y2="28" stroke="#fff" stroke-width=".8" stroke-dasharray="2 1.4" opacity=".8"/>'}
     if(sit.down&&sit.down<=4&&fx>10&&fx<110)f+='<line x1="'+fx+'" x2="'+fx+'" y1="0" y2="56" stroke="#ffd60a" stroke-width="1"/>';
     f+='<line x1="'+bx+'" x2="'+bx+'" y1="0" y2="56" stroke="#0a84ff" stroke-width=".9"/>';
-    f+='<g transform="translate('+bx+' 28) rotate('+(right?0:180)+')"><ellipse rx="3.6" ry="2.3" fill="#8b4a1f" stroke="#fff" stroke-width=".5"><animate attributeName="rx" values="3.6;4.4;3.6" dur="1.4s" repeatCount="indefinite"/></ellipse><line x1="-1.6" x2="1.6" stroke="#fff" stroke-width=".4"/></g>';
+    const mv=DG.lastX!==undefined&&Math.abs(DG.lastX-bx)>.4;
+    f+='<g transform="translate('+bx+' 28)">'+(mv?'<animateTransform attributeName="transform" type="translate" from="'+DG.lastX+' 28" to="'+bx+' 28" dur="1.4s" calcMode="spline" keySplines=".25 .1 .25 1" keyTimes="0;1" fill="freeze"/>':'')+'<g transform="rotate('+(right?0:180)+')"><ellipse rx="3.6" ry="2.3" fill="#8b4a1f" stroke="#fff" stroke-width=".5"/><line x1="-1.6" x2="1.6" stroke="#fff" stroke-width=".4"/></g></g>';
+    DG.lastX=bx;
     dd=(sit.downDistanceText||"")}
   f+='</svg>';
   // win prob
@@ -316,7 +319,7 @@ function drawGame(d){
     return '<div class="pl2'+(sc?' sc':to?' to':'')+'"><div class="c">'+q+'<br>'+esc(ck)+'</div><div class="x">'+esc(p.text)+(dd2?'<i>'+esc(dd2)+'</i>':'')+'</div></div>'}).join("");
   const sbHtml='<div class="sb"><div class="tm"><img src="'+esc(away.logo)+'" alt=""><span>'+esc(away.name)+'</span><b>'+esc(away.score)+'</b></div><div class="mid">'+esc(st.shortDetail||st.detail)+(off?'<div class="poss">'+esc(off.ab)+' ball</div>':'')+'</div><div class="tm"><img src="'+esc(home.logo)+'" alt=""><span>'+esc(home.name)+'</span><b>'+esc(home.score)+'</b></div></div>';
   const keep=$("dv").scrollTop;
-  $("dv").innerHTML='<div class="bar2"><button id="bk">‹ Back</button><span style="color:var(--mu);font-size:12px">'+(live?'<span class="live-dot"></span>Live · updates every 10s':'Final')+'</span><a href="https://www.espn.com/college-football/game/_/gameId/'+esc(DG.id)+'" target="_blank" rel="noopener">ESPN ↗</a></div>'+sbHtml+pick+'<div class="field">'+f+'</div>'+(dd?'<div class="dd">'+esc(dd)+'</div>':(live?'<div class="dd" style="color:var(--mu);font-size:14px">Waiting for next snap…</div>':''))+wp+'<h2>Play by play</h2><div class="plays">'+(L||'<p class="note">No plays yet.</p>')+'</div>';
+  $("dv").innerHTML='<div class="bar2"><button id="bk">‹ Back</button><span style="color:var(--mu);font-size:12px">'+(live?'<span class="live-dot"></span>Live · updates every 10s':'Final')+'</span><a href="https://www.espn.com/college-football/game/_/gameId/'+esc(DG.id)+'" target="_blank" rel="noopener">ESPN ↗</a></div>'+sbHtml+pick+'<div class="field">'+f+'</div>'+(dd?'<div class="dd">'+esc(dd)+'</div>':(live?'<div class="dd" style="color:var(--mu);font-size:14px">Waiting for next snap…</div>':''))+'<h2>Play by play</h2><div class="plays">'+(L||'<p class="note">No plays yet.</p>')+'</div>';
   $("bk").onclick=closeGame;$("dv").scrollTop=keep;
 }
 function gradeFor(g){try{return grade(g)}catch(e){return null}}
