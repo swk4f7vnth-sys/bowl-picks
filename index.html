@@ -148,6 +148,10 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
+const VER="v6";
+async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
+  if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
+chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
 function grade(g){
@@ -191,7 +195,7 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(([i,pc,hue])=>{
     const el=document.querySelector('.meterc[data-i="'+i+'"]');LAST[i]={p:pc,h:hue};
     if(el){el.style.setProperty("--p",pc+"%");el.style.setProperty("--cc","hsl("+hue+" 85% 45%)")}})));
-  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts. v5";
+  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts. "+VER;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
