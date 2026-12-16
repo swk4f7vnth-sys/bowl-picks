@@ -68,8 +68,8 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 @property --cc{syntax:"<color>";inherits:true;initial-value:#888}
 .meterc{transition:--p 1.6s cubic-bezier(.22,1,.36,1),--cc 1.6s;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 55%,transparent) 0,color-mix(in srgb,var(--cc) 30%,transparent) var(--p),#0e0e14 var(--p))!important;position:relative;overflow:hidden}
 .meterc::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--cc);box-shadow:0 0 14px 3px var(--cc)}
-.meterc::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--p);background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:60% 100%;background-repeat:no-repeat;animation:shim 3.2s ease-in-out infinite;z-index:0}
-@keyframes shim{from{background-position:-80% 0}to{background-position:180% 0}}
+.meterc::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--p);background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:40% 100%;background-repeat:no-repeat;animation:shim 4s linear infinite;z-index:0}
+@keyframes shim{0%{background-position:-75% 0}75%{background-position:175% 0}100%{background-position:175% 0}}
 .meterc::after{animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{50%{box-shadow:0 0 22px 7px var(--cc);opacity:.75}}
 .meterc>*{position:relative;z-index:1}
@@ -148,7 +148,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v6";
+const VER="v7";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
