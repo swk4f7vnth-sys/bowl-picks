@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Bowl Picks</title>
 <meta name="claude:search" content="A dark-mode phone tracker for college football bowl season picks against the spread plus a playoff bracket. Shows each game's live or final score, whether the pick is covering, a running points total and the bracket. Also called a bowl pick'em or bowl pool scoreboard.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,6 +64,11 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .orb .w.b{opacity:.45;animation-duration:11s;animation-direction:reverse}
 .orb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9)}
 @keyframes spin{to{transform:rotate(360deg)}}
+.meterc{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 55%,transparent) 0,color-mix(in srgb,var(--cc) 30%,transparent) var(--p),#0e0e14 var(--p))!important;position:relative;overflow:hidden}
+.meterc::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--cc);box-shadow:0 0 14px 3px var(--cc)}
+.meterc>*{position:relative;z-index:1}
+.big{font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;text-align:center;min-width:64px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.big small{font-size:20px;letter-spacing:0}
 .cl{font-size:10px;color:var(--mu);text-align:center;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
 </style>
 </head>
@@ -164,14 +170,15 @@ function render(){
       cls=r.st==="in"?"live":r.res;
       rt='<div class="s">'+a[1]+'–'+b[1]+'</div><div class="m k">'+(r.st==="post"?verb:'<span class="live-dot"></span>'+lv)+' · '+(r.m>0?"+":"")+r.m+'</div><div class="m">'+(r.st==="in"?e.det:"Final")+'</div>'}
     const pts=r.st==="post"?(r.res==="win"?2:r.res==="push"?1:0):"";
-    let cp="";
+    let cp="",meter="";
     if(r.st==="in"){const a=side(e,t),b=other(e,t),pr=coverProb(e,a[1]-b[1],sp),pc=Math.max(1,Math.min(99,Math.round(pr*100))),hue=Math.round(pr*120);
-      cp='<div><div class="orb" style="--cc:hsl('+hue+' 85% 50%);--h:'+pc+'%"><div class="w b"></div><div class="w"></div><b>'+pc+'%</b></div><div class="cl">cover</div></div>'}
-    return '<div class="g '+cls+'"><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+      cp='<div class="big" style="color:hsl('+hue+' 90% 58%)">'+pc+'<small>%</small><div class="cl">to cover</div></div>';
+      meter=' style="--cc:hsl('+hue+' 85% 45%);--p:'+pc+'%"'}
+    return '<div class="g '+cls+(meter?' meterc':'')+'"'+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
-  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts.";
+  $("foot").textContent="Spreads from your 12/11 odds sheet. Scores from ESPN. Tiebreak: "+P.tie+" pts. v4";
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
