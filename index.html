@@ -14,7 +14,7 @@
 :root{--bg:#000;--card:#131318;--line:#222228;--tx:#f2f2f5;--mu:#8b8b96;--g:#30d158;--r:#ff453a;--y:#ffd60a;--b:#0a84ff}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--tx);font:16px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 70px)}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 100px)}
 .top{position:sticky;top:0;background:linear-gradient(#0b0b12,rgba(0,0,0,.94));backdrop-filter:blur(12px);padding:16px 16px 12px;border-bottom:1px solid var(--line);z-index:5}
 .hero{display:flex;align-items:center;gap:18px}
 .ringwrap{position:relative;width:112px;height:112px;flex:none}
@@ -32,8 +32,8 @@ body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 70px)
 .bar{height:5px;background:#23232b;border-radius:3px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),#5e5ce6);border-radius:3px;transition:width .6s}
 .sub{color:var(--mu);font-size:12px;margin-top:10px;display:flex;justify-content:space-between}
-.tabs{display:flex;gap:8px;margin-top:10px}
-.tabs button{flex:1;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:12px;padding:10px 0;font-size:15px;font-weight:700;transition:.2s}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs button{flex:1;min-width:0;background:var(--card);color:var(--mu);border:1px solid var(--line);border-radius:12px;padding:10px 0;font-size:15px;font-weight:700;transition:.2s}
 .tabs button.on{color:#000;background:var(--tx);box-shadow:0 2px 12px rgba(255,255,255,.15)}
 h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:18px 16px 8px}
 .g{display:flex;align-items:center;gap:12px;margin:0 12px 10px;background:linear-gradient(135deg,#17171e,#111116);border-radius:16px;padding:13px 14px;border:1px solid #1f1f27;border-left:5px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.5)}
@@ -81,6 +81,14 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .pl2 .c{flex:none;width:58px;color:var(--mu);font-size:12px;font-weight:700;line-height:1.35}
 .pl2 .x{flex:1;min-width:0}.pl2 .x i{display:block;font-style:normal;color:var(--mu);font-size:12px;margin-top:3px}
 .hide{display:none}
+.myrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}.myrow label{color:var(--mu);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.myrow select{flex:1;min-width:0;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;font-weight:700}
+.gm{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.gm .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--mu);margin-bottom:8px}
+.gm .sd{padding:8px 10px;border-radius:10px;margin-top:6px;background:#0d0d12;border-left:4px solid var(--line);font-size:14px;line-height:1.55}
+.gm .sd b{display:flex;justify-content:space-between;font-size:16px;margin-bottom:2px}
+.gm .sd.w{border-color:var(--g);background:rgba(48,209,88,.1)}.gm .sd.l{opacity:.65}
+.gm .sd .m{color:var(--b);font-weight:800}.gm .sd .r{color:var(--mu);font-size:12px}.gm .sd .cnt{color:var(--mu)}
 .lb{display:flex;align-items:center;gap:10px;margin:0 12px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
 .lb.me{border-color:var(--b);background:linear-gradient(135deg,rgba(10,132,255,.16),var(--card))}.lb.cur{box-shadow:0 0 0 2px var(--tx) inset}
 .lb .rk{width:26px;font-weight:800;color:var(--mu);font-size:17px}.lb .nm{flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere}.lb .nm small{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:2px}
@@ -114,13 +122,15 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     <div class="hl"><div class="pl" id="who">Points</div><b id="tot">0</b><div id="rec"></div><div class="bar"><i id="bar"></i></div></div>
   </div>
   <div class="sub"><span id="sub"></span><span id="upd"></span></div>
-  <div class="tabs"><button id="t0" class="on">Board</button><button id="t1">Picks</button><button id="t2">Bracket</button></div>
+  <div class="myrow"><label for="meSel">My team</label><select id="meSel"></select></div>
 </div>
 <div id="v0"></div>
 <div id="v1" class="hide"></div>
+<div id="v3" class="hide"></div>
 <div id="v2" class="hide"></div>
 <div id="dv" class="dv hide"></div>
 <p class="note" id="foot"></p>
+<div class="tabs" id="tabs"><button id="t0" class="on">Board</button><button id="t1">My Picks</button><button id="t3">By Game</button><button id="t2">Bracket</button></div>
 <script type="application/json" id="picks">
 {"games":[
 ["Kennesaw State",6.5,"Tulsa","2026-12-15",0],["Buffalo",11.5,"North Texas","2026-12-15",0],
@@ -179,13 +189,16 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v10";
+const VER="v11";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
-const ME=P.players.findIndex(p=>p[0]==="Salt & Pepper");let CUR=ME,GR=[],TAB=0;
+let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=0,RK={};
+$("meSel").innerHTML=P.players.map((p,i)=>[p[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>'<option value="'+i+'">'+esc(n)+'</option>').join("");
+$("meSel").value=ME;
+$("meSel").onchange=e=>{ME=CUR=+e.target.value;try{localStorage.setItem("bp_me",P.players[ME][0])}catch(x){}render()};
 function grade(g){
   const [t,sp,o]=g, e=find(t,o);
   if(!e||e.s==="pre")return{st:"pre",e};
@@ -205,9 +218,9 @@ function render(){
   GR=P.games.map(grade);
   const S=P.players.map((_,i)=>score(i));
   const order=S.map((s,i)=>i).sort((a,b)=>S[b].tot-S[a].tot||S[b].max-S[a].max||P.players[a][0].localeCompare(P.players[b][0]));
-  const rank={};order.forEach((pi,k)=>{rank[pi]=k>0&&S[order[k-1]].tot===S[pi].tot?rank[order[k-1]]:k+1});
+  const rank=RK={};order.forEach((pi,k)=>{rank[pi]=k>0&&S[order[k-1]].tot===S[pi].tot?rank[order[k-1]]:k+1});
   const cur=S[CUR],p=P.players[CUR],B=cur.B;
-  $("who").innerHTML=esc(p[0])+(CUR!==ME?'<button class="mebtn" id="mebtn">Back to me</button>':"");
+  $("who").innerHTML=esc(p[0])+(CUR!==ME?'<button class="mebtn" id="mebtn">Back to '+esc(P.players[ME][0])+'</button>':"");
   if($("mebtn"))$("mebtn").onclick=()=>{CUR=ME;render()};
   $("tot").textContent=cur.tot;
   $("rec").textContent="#"+rank[CUR]+" of "+P.players.length+" · "+cur.w+"-"+cur.l+(cur.pu?"-"+cur.pu:"")+" ATS";
@@ -241,6 +254,18 @@ function render(){
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
   $("v2").innerHTML=B.html;
+  const gcard=({g,i,r0})=>{const e=r0.e,st=r0.st;
+    const side2=b=>{const t=b?g[0]:g[2],sp=b?g[1]:-g[1];
+      const r=pr(i,b),cl=st==="pre"?"":(r.res==="win"?"w":r.res==="lose"?"l":"");
+      const ps=order.filter(pi=>+P.players[pi][1][i]===b);
+      const nm=ps.map(pi=>'<span'+(pi===ME?' class="m"':'')+'>'+(pi===ME?'':'')+'<span class="r">#'+RK[pi]+'</span> '+esc(P.players[pi][0])+'</span>').join(" · ");
+      return '<div class="sd '+cl+'"><b><span>'+esc(t)+' '+sg(sp)+'</span><span class="cnt">'+ps.length+'</span></b>'+(nm||'<span class="r">nobody</span>')+'</div>'};
+    let hd=st==="pre"?(e?fmtT(e.d):fmtD(g[3])):(e?esc(e.a[0])+' '+e.a[1]+' – '+esc(e.h[0])+' '+e.h[1]+' · '+(st==="in"?'<span class="live-dot"></span>'+esc(e.det):'Final'):"");
+    const tap=e&&e.id&&st!=="pre";
+    return '<div class="gm'+(tap?' tap':'')+'"'+(tap?' data-gid="'+e.id+'" data-gi="'+i+'"':'')+'><div class="hd"><span>'+esc(g[0])+' vs '+esc(g[2])+(g[4]?' · Playoff R1':'')+'</span><span>'+hd+'</span></div>'+side2(1)+side2(0)+'</div>'};
+  const grows=P.games.map((g,i)=>({g,i,r0:GR[i]}));
+  const gs=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(gcard).join(""):"";
+  $("v3").innerHTML=gs("Live now",grows.filter(x=>x.r0.st==="in"))+gs("Upcoming",grows.filter(x=>x.r0.st==="pre"))+gs("Final",grows.filter(x=>x.r0.st==="post").reverse())+'<p class="note">Players listed in leaderboard order. You are in blue.</p>';
   const anim=PEND;PEND=[];
   requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(([i,pc,hue])=>{
     const el=document.querySelector('.meterc[data-i="'+i+'"]');LAST[i]={p:pc,h:hue};
@@ -248,7 +273,7 @@ function render(){
   $("foot").textContent="Spreads from the 12/11 odds sheet. Scores from ESPN. "+p[0]+" tiebreak: "+p[5]+" pts. "+VER;
 }
 document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
 function bracket(p){
   let pts=0,left=0,html="";
@@ -351,8 +376,8 @@ function drawGame(d){
   $("bk").onclick=closeGame;$("dv").scrollTop=keep;
 }
 
-$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);
-function tab(n){TAB=n;[0,1,2].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
+$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
+function tab(n){TAB=n;[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
 render();load();setInterval(load,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
