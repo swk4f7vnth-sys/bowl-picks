@@ -198,7 +198,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v13";
+const VER="v14";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -265,7 +265,7 @@ function render(){
   $("v2").innerHTML=B.html;
   const gcard=({g,i,r0})=>{const e=r0.e,st=r0.st;
     const sd=b=>{const r=pr(i,b);return{b,t:b?g[0]:g[2],sp:b?g[1]:-g[1],ps:order.filter(pi=>+P.players[pi][1][i]===b),cl:st==="pre"?"":(r.res==="win"?"w":r.res==="lose"?"l":"")}};
-    let S2=[sd(1),sd(0)];if(e&&S2[1].t===e.h[0])S2.reverse();const mb=+P.players[ME][1][i];
+    let S2=[sd(1),sd(0)];if(S2[0].sp>0)S2.reverse();const mb=+P.players[ME][1][i];
     const bar=S2.map(x=>'<span class="'+x.cl+(x.b===mb?' mine':'')+'" style="flex:'+Math.max(x.ps.length,1)+'">'+esc(x.t)+' '+x.ps.length+'</span>').join("");
     const body=S2.map(x=>'<div class="sh '+x.cl+'"><span>'+esc(x.t)+' '+sg(x.sp)+'</span><span>'+x.ps.length+'</span></div>'+(x.ps.map(pi=>'<div class="pr'+(pi===ME?' me':'')+'"><span class="rk">#'+RK[pi]+'</span><span style="flex:1">'+esc(P.players[pi][0])+'</span><span>'+S[pi].tot+' pts</span></div>').join("")||'<div class="pr"><span class="rk"></span><span>nobody</span></div>')).join("");
     let hd=st==="pre"?(e?fmtT(e.d):fmtD(g[3])):(e?esc(e.a[0])+' '+e.a[1]+' – '+esc(e.h[0])+' '+e.h[1]+' · '+(st==="in"?'<span class="live-dot"></span>'+esc(e.det):'Final'):"");
