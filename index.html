@@ -198,7 +198,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v14";
+const VER="v15";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -266,11 +266,11 @@ function render(){
   const gcard=({g,i,r0})=>{const e=r0.e,st=r0.st;
     const sd=b=>{const r=pr(i,b);return{b,t:b?g[0]:g[2],sp:b?g[1]:-g[1],ps:order.filter(pi=>+P.players[pi][1][i]===b),cl:st==="pre"?"":(r.res==="win"?"w":r.res==="lose"?"l":"")}};
     let S2=[sd(1),sd(0)];if(S2[0].sp>0)S2.reverse();const mb=+P.players[ME][1][i];
-    const bar=S2.map(x=>'<span class="'+x.cl+(x.b===mb?' mine':'')+'" style="flex:'+Math.max(x.ps.length,1)+'">'+esc(x.t)+' '+x.ps.length+'</span>').join("");
-    const body=S2.map(x=>'<div class="sh '+x.cl+'"><span>'+esc(x.t)+' '+sg(x.sp)+'</span><span>'+x.ps.length+'</span></div>'+(x.ps.map(pi=>'<div class="pr'+(pi===ME?' me':'')+'"><span class="rk">#'+RK[pi]+'</span><span style="flex:1">'+esc(P.players[pi][0])+'</span><span>'+S[pi].tot+' pts</span></div>').join("")||'<div class="pr"><span class="rk"></span><span>nobody</span></div>')).join("");
+    const bar=S2.map(x=>'<span class="'+x.cl+(x.b===mb?' mine':'')+'" style="flex:'+Math.max(x.ps.length,1)+'">'+esc(x.t)+' '+sg(x.sp)+' ('+x.ps.length+')</span>').join("");
+    const body=S2.map(x=>'<div class="sh '+x.cl+'"><span>'+esc(x.t)+' '+sg(x.sp)+'</span><span>('+x.ps.length+')</span></div>'+(x.ps.map(pi=>'<div class="pr'+(pi===ME?' me':'')+'"><span class="rk">#'+RK[pi]+'</span><span style="flex:1">'+esc(P.players[pi][0])+'</span><span>'+S[pi].tot+' pts</span></div>').join("")||'<div class="pr"><span class="rk"></span><span>nobody</span></div>')).join("");
     let hd=st==="pre"?(e?fmtT(e.d):fmtD(g[3])):(e?esc(e.a[0])+' '+e.a[1]+' – '+esc(e.h[0])+' '+e.h[1]+' · '+(st==="in"?'<span class="live-dot"></span>'+esc(e.det):'Final'):"");
     const tap=e&&e.id&&st!=="pre";
-    return '<div class="gm'+(OPEN.has(i)?' open':'')+'"><div class="hd" data-gx="'+i+'"><div class="l1"><span>'+esc(S2[0].t)+' vs '+esc(S2[1].t)+'</span><i>›</i></div><div class="l2"><span>'+hd+'</span><span>'+(g[4]?'Playoff R1':'')+'</span></div><div class="sp2">'+bar+'</div></div><div class="bd">'+body+(tap?'<div class="dl tap" data-gid="'+e.id+'" data-gi="'+i+'">Game details ›</div>':'')+'</div></div>'};
+    return '<div class="gm'+(OPEN.has(i)?' open':'')+'"><div class="hd" data-gx="'+i+'"><div class="l1"><span>'+esc(S2[0].t)+' '+sg(S2[0].sp)+' vs '+esc(S2[1].t)+' '+sg(S2[1].sp)+'</span><i>›</i></div><div class="l2"><span>'+hd+'</span><span>'+(g[4]?'Playoff R1':'')+'</span></div><div class="sp2">'+bar+'</div></div><div class="bd">'+body+(tap?'<div class="dl tap" data-gid="'+e.id+'" data-gi="'+i+'">Game details ›</div>':'')+'</div></div>'};
   const grows=P.games.map((g,i)=>({g,i,r0:GR[i]}));
   const gs=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(gcard).join(""):"";
   $("v3").innerHTML=gs("Live now",grows.filter(x=>x.r0.st==="in"))+gs("Upcoming",grows.filter(x=>x.r0.st==="pre"))+gs("Final",grows.filter(x=>x.r0.st==="post").reverse())+'<p class="note">Tap a game to see who picked each side, in leaderboard order. Your team is in blue.</p>';
