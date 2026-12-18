@@ -133,13 +133,13 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   <div class="sub"><span id="sub"></span><span id="upd"></span></div>
   <div class="myrow"><label for="meSel">My team</label><select id="meSel"></select></div>
 </div>
-<div id="v0"></div>
-<div id="v1" class="hide"></div>
+<div id="v0" class="hide"></div>
+<div id="v1"></div>
 <div id="v3" class="hide"></div>
 <div id="v2" class="hide"></div>
 <div id="dv" class="dv hide"></div>
 <p class="note" id="foot"></p>
-<div class="tabs" id="tabs"><button id="t0" class="on">Board</button><button id="t1">My Picks</button><button id="t3">By Game</button><button id="t2">Bracket</button></div>
+<div class="tabs" id="tabs"><button id="t1" class="on">My Picks</button><button id="t0">Leaderboard</button><button id="t3">By Game</button><button id="t2">Bracket</button></div>
 <script type="application/json" id="picks">
 {"games":[
 ["Kennesaw State",6.5,"Tulsa","2026-12-15",0],["Buffalo",11.5,"North Texas","2026-12-15",0],
@@ -204,7 +204,7 @@ async function chk(){try{const j=await (await fetch("version.json?t="+Date.now()
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
-const OPEN=new Set();let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=0,RK={};
+const OPEN=new Set();let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=1,RK={};
 $("meSel").innerHTML=P.players.map((p,i)=>[p[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>'<option value="'+i+'">'+esc(n)+'</option>').join("");
 $("meSel").value=ME;
 $("meSel").onchange=e=>{ME=CUR=+e.target.value;try{localStorage.setItem("bp_me",P.players[ME][0])}catch(x){}render()};
