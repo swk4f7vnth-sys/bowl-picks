@@ -123,6 +123,36 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .big{font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;text-align:center;min-width:64px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .big small{font-size:20px;letter-spacing:0}
 .cl{font-size:10px;color:var(--mu);text-align:center;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+.dayh{position:relative}
+.g.live{scroll-margin-top:var(--hh,190px)}
+.fbar{display:flex;justify-content:space-between;align-items:center;margin:12px 16px 4px;color:var(--mu);font-size:13px}
+.fbar button,.fold{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.fold{display:block;margin:-4px 12px 10px auto;color:var(--mu)}
+.gf{display:flex;align-items:center;gap:10px;margin:0 12px 6px;background:#101015;border:1px solid #1c1c23;border-left:5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.gf:active{background:#17171d}
+.gf.win{border-left-color:var(--g)}.gf.push{border-left-color:var(--y)}.gf.lose{border-left-color:var(--r)}
+.gf .n{flex:1;min-width:0;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gf .n small{color:var(--mu);font-weight:600;font-size:13px;margin-left:6px}
+.gf .sc{color:var(--mu);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gf .pts{min-width:26px;font-size:15px}
+.gf .ch{color:var(--mu);font-size:14px}
+.bk{position:relative;margin:4px 8px 0}
+.bk .hdr,.bk .cv{position:relative}
+.bk .hdr{height:26px}
+.bk .hdr span{position:absolute;top:0;width:31%;text-align:center;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);line-height:1.2}
+.bk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bk svg path{fill:none;stroke:#3a3a46;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bx{position:absolute;width:31%;;background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;transform:translateY(-50%)}
+.bx.ok{border-color:var(--g)}.bx.no{border-color:var(--r)}.bx.lv{border-color:var(--b)}
+.bx .rw{display:flex;align-items:center;gap:4px;padding:5px 7px;font-size:12.5px;font-weight:700;min-height:26px;border-bottom:1px solid #1d1d24}
+.bx .rw span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx .rw.sl{font-size:11.5px}.bx .rw.tb{color:#6b6b78;font-weight:600}
+.bx .rw.pk{background:rgba(10,132,255,.25);box-shadow:inset 3px 0 0 var(--b)}
+.bx .rw.lo{color:#7d7d89;text-decoration:line-through;text-decoration-color:#555}
+.bx .rw i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:800}
+.bx .ft{display:flex;justify-content:space-between;gap:4px;padding:4px 7px;font-size:11px;color:var(--mu);background:#0d0d12}
+.bx .ft span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx .ft b{font-weight:800}
 </style>
 </head>
 <body>
@@ -163,7 +193,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 ["Oklahoma",-4,"Wisconsin","2027-01-02",0],["Louisiana Tech",3,"Memphis","2027-01-02",0],
 ["North Dakota State",-10,"Ohio","2027-01-02",0],["LSU",-6.5,"Iowa State","2027-01-02",0]],
 "keys":["Utah","Notre Dame","Georgia","Wake Forest"],
-"players":[["Billy the Kid","0010101001100101001001101010001111011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",66],["Buckwheat","1011100001011110011011101110100101001000",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Georgia",71],["BuckwheatWTF?","1110010011010011100110010101000000010100",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",66],["Claire Voyant","0010110001111001000111101001100110111111",["Miami","Iowa","Georgia","Wake Forest"],["Georgia","Miami"],"Miami",59],["CW Moss","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",75],["Greg-A-Leg","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",49],["11th Man","1110110001010011100110010101000011101011",["Texas Tech","Iowa","BYU","Texas"],["Georgia","Notre Dame"],"Georgia",56],["LA","0011001110101000011001011110011110011011",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",77],["L-Dog","1011001101101010110001110011101100111010",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",48],["Macman Jones","0111001011010110100000000111001000011000",["Utah","Tennessee","Georgia","Wake Forest"],["Wake Forest","Utah"],"Utah",77],["Ron the Greek","1110101010100111110101000100100110001011",["Utah","Notre Dame","Georgia","Texas"],["Texas","Notre Dame"],"Texas",52],["Salt & Pepper","1111111111111111111111111111111111111111",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",52],["Shulee","0110110111010111000011101011110101101111",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",54],["Swami","1111010011010011000100110101000101110110",["Wake Forest","Georgia","Notre Dame","Utah"],["Wake Forest","Notre Dame"],"Wake Forest",58],["Rabid Vol-1","1010011000001100010011101011001110001010",["Texas Tech","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Georgia",44],["Rabid Vol-2","1000111101100111010010111010011100001110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Notre Dame"],"Georgia",56],["Paco de Pillo-1","0010011100101101001011100110101110101111",["Miami","Tennessee","Indiana","Texas"],["Georgia","Tennessee"],"Georgia",45],["Paco de Pillo-2","1000111011001001100011101011111111011111",["Utah","Tennessee","Georgia","Wake Forest"],["Georgia","Tennessee"],"Georgia",51],["CornMan's Coming","1010011000000111000011101001001110011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",50],["MRdV","0100111001101100001000010110111111001001",["Utah","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Tennessee",65],["Champ","0100110011010101010001111111010001010111",["Utah","Tennessee","Georgia","Texas"],["Georgia","Utah"],"Georgia",74]]}
+"players":[["Billy the Kid","0010101001100101001001101010001111011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",66],["Buckwheat","1011100001011110011011101110100101001000",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Georgia",71],["BuckwheatWTF?","1110010011010011100110010101000000010100",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",66],["Claire Voyant","0010110001111001000111101001100110111111",["Miami","Iowa","Georgia","Wake Forest"],["Georgia","Miami"],"Miami",59],["CW Moss","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",75],["Greg-A-Leg","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",49],["11th Man","1110110001010011100110010101000011101011",["Texas Tech","Iowa","BYU","Texas"],["Georgia","Notre Dame"],"Georgia",56],["LA","0011001110101000011001011110011110011011",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",77],["L-Dog","1011001101101010110001110011101100111010",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",48],["Macman Jones","0111001011010110100000000111001000011000",["Utah","Tennessee","Georgia","Wake Forest"],["Wake Forest","Utah"],"Utah",77],["Ron the Greek","1110101010100111110101000100100110001011",["Utah","Notre Dame","Georgia","Texas"],["Texas","Notre Dame"],"Texas",52],["Salt & Pepper","1111111111111111111111111111111111111111",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",52],["Shulee","0110110111010111000011101011110101101111",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",54],["Swami","1111010011010011000100110101000101110110",["Utah","Notre Dame","Georgia","Wake Forest"],["Wake Forest","Notre Dame"],"Wake Forest",58],["Rabid Vol-1","1010011000001100010011101011001110001010",["Texas Tech","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Georgia",44],["Rabid Vol-2","1000111101100111010010111010011100001110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Notre Dame"],"Georgia",56],["Paco de Pillo-1","0010011100101101001011100110101110101111",["Miami","Tennessee","Indiana","Texas"],["Georgia","Tennessee"],"Georgia",45],["Paco de Pillo-2","1000111011001001100011101011111111011111",["Utah","Tennessee","Georgia","Wake Forest"],["Georgia","Tennessee"],"Georgia",51],["CornMan's Coming","1010011000000111000011101001001110011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",50],["MRdV","0100111001101100001000010110111111001001",["Utah","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Tennessee",65],["Champ","0100110011010101010001111111010001010111",["Utah","Tennessee","Georgia","Texas"],["Georgia","Utah"],"Georgia",74]]}
 </script>
 <script>
 const P=JSON.parse(document.getElementById('picks').textContent);
@@ -198,13 +228,13 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v16";
+const VER="v17";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
-const OPEN=new Set();let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=1,RK={};
+const OPEN=new Set(),FX=new Set();let SCROLLED=false;let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=1,RK={};
 $("meSel").innerHTML=P.players.map((p,i)=>[p[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>'<option value="'+i+'">'+esc(n)+'</option>').join("");
 $("meSel").value=ME;
 $("meSel").onchange=e=>{ME=CUR=+e.target.value;try{localStorage.setItem("bp_me",P.players[ME][0])}catch(x){}render()};
@@ -261,7 +291,16 @@ function render(){
     const mine=P.players[ME][1][i]==="1",diff=CUR!==ME&&(mine!==!!b);
     return '<div class="g '+cls+(meter?' meterc':'')+(e&&e.id&&r.st!=="pre"?' tap':'')+'"'+(e&&e.id&&r.st!=="pre"?' data-gid="'+e.id+'" data-gi="'+i+'"':'')+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+' · '+n+'/'+P.players.length+' agree'+(diff?' · <span class="c-y">you: '+esc(mine?g[0]:g[2])+'</span>':'')+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
-  $("v1").innerHTML=sec("Live now",live)+sec("Upcoming",up)+sec("Final",fin.reverse());
+  const ord=rows.slice().sort((a,b)=>a.g[3]<b.g[3]?-1:a.g[3]>b.g[3]?1:(a.r.e&&b.r.e?(a.r.e.d<b.r.e.d?-1:a.r.e.d>b.r.e.d?1:0):0)||a.i-b.i);
+  const mini=x=>{const {g,i,r}=x,b=+p[1][i],t=b?g[0]:g[2],sp=b?g[1]:-g[1],a=side(r.e,t),bb=other(r.e,t);
+    return '<div class="gf '+r.res+'" data-fx="'+i+'"><div class="n">'+esc(t)+'<small>'+sg(sp)+'</small></div><div class="sc">'+a[1]+'–'+bb[1]+'</div><div class="pts '+(r.res==="win"?"c-g":r.res==="push"?"c-y":"")+'">'+PTS[r.res]+'</div><span class="ch">›</span></div>'};
+  let h1="",lastD="";
+  if(fin.length)h1+='<div class="fbar"><span>'+fin.length+' finished game'+(fin.length>1?'s':'')+'</span><button id="foldall">'+(fin.every(x=>FX.has(x.i))?'Fold all':'Show all')+'</button></div>';
+  ord.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+'</h2>'}
+    if(x.r.st==="post")h1+=FX.has(x.i)?card(x)+'<button class="fold" data-fx="'+x.i+'">Fold ▲</button>':mini(x);
+    else h1+=card(x)});
+  $("v1").innerHTML=h1;
+  if($("foldall"))$("foldall").onclick=()=>{if(fin.every(x=>FX.has(x.i)))FX.clear();else fin.forEach(x=>FX.add(x.i));render()};
   $("v2").innerHTML=B.html;
   const gcard=({g,i,r0})=>{const e=r0.e,st=r0.st;
     const sd=b=>{const r=pr(i,b);return{b,t:b?g[0]:g[2],sp:b?g[1]:-g[1],ps:order.filter(pi=>+P.players[pi][1][i]===b),cl:st==="pre"?"":(r.res==="win"?"w":r.res==="lose"?"l":"")}};
@@ -274,47 +313,66 @@ function render(){
   const grows=P.games.map((g,i)=>({g,i,r0:GR[i]}));
   const gs=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(gcard).join(""):"";
   $("v3").innerHTML=gs("Live now",grows.filter(x=>x.r0.st==="in"))+gs("Upcoming",grows.filter(x=>x.r0.st==="pre"))+gs("Final",grows.filter(x=>x.r0.st==="post").reverse())+'<p class="note">Tap a game to see who picked each side, in leaderboard order. Your team is in blue.</p>';
+  if(!SCROLLED&&EV.length){SCROLLED=true;const lv=$("v1").querySelector(".g.live");if(lv&&TAB===1)setTimeout(()=>lv.scrollIntoView({block:"start"}),50)}
   const anim=PEND;PEND=[];
+  document.documentElement.style.setProperty("--hh",(document.querySelector(".top").offsetHeight+8)+"px");
   requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(([i,pc,hue])=>{
     const el=document.querySelector('.meterc[data-i="'+i+'"]');LAST[i]={p:pc,h:hue};
     if(el){el.style.setProperty("--p",pc+"%");el.style.setProperty("--cc","hsl("+hue+" 85% 45%)")}})));
   $("foot").textContent="Spreads from the 12/11 odds sheet. Scores from ESPN. "+p[0]+" tiebreak: "+p[5]+" pts. "+VER;
 }
-document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-gx]");if(x){const i=+x.dataset.gx;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);x.parentNode.classList.toggle("open");return}const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
+document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-fx]");if(f&&!DG){const i=+f.dataset.fx;FX.has(i)?FX.delete(i):FX.add(i);render();return}const x=e.target.closest&&e.target.closest("[data-gx]");if(x){const i=+x.dataset.gx;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);x.parentNode.classList.toggle("open");return}const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
+const SH={"Boise State":"Boise","Texas Tech":"Tex Tech","Tennessee":"Tenn"};
+const SLOTS=[["Wake Forest","Texas","Boise State"],["Georgia","Indiana","BYU"],["Notre Dame","Iowa","Tennessee"],["Utah","Texas Tech","Miami"]];
+const winOf=e=>e&&e.s==="post"?(e.a[2]?e.a[0]:e.h[0]):null;
 function bracket(p){
-  let pts=0,left=0,html="";
-  const line=(name,d,pt,ok)=>'<div class="br"><div><div class="n">'+esc(name)+'</div><div class="d">'+d+'</div></div><div class="pts '+(ok===true?"c-g":ok===false?"c-r":"")+'" style="font-size:20px">'+(ok===true?"+"+pt:ok===false?"0":pt+" pts")+'</div></div>';
-  let h="";
+  let pts=0,left=0;
+  const qfEv=EV.filter(x=>x.d>="2026-12-30"&&x.d<"2027-01-03"),sfEv=EV.filter(x=>x.d>="2027-01-14"&&x.d<"2027-01-17");
+  const chEv=EV.find(x=>x.d>="2027-01-25"&&x.d<"2027-01-27");
+  const real=t=>t&&t!=="TBD";
+  // box: rows=[team|null,...], ev for scores, pick, ok, pt
+  const box=(top,rows,e,pick,ok,pt,lf)=>{
+    const live=e&&e.s==="in";
+    const rh=rows.map(t=>{
+      let sc="",cl="";
+      if(t&&e&&e.s!=="pre"&&teams(e).includes(t)){const sd=side(e,t);sc='<i>'+sd[1]+'</i>';if(e.s==="post"&&!sd[2])cl=" lo"}
+      if(!t)cl+=" tb";
+      if(t&&t.split("/").includes(pick))cl+=" pk";
+      return '<div class="rw'+cl+'"><span>'+(t?esc(t.split("/").map(z=>SH[z]||z).join("/")):"TBD")+'</span>'+sc+'</div>'}).join("");
+    const st=ok===true?'<b class="c-g">+'+pt+'</b>':ok===false?'<b class="c-r">0</b>':'<b>'+pt+'</b>';
+    return '<div class="bx '+(ok===true?"ok":ok===false?"no":live?"lv":"")+'" style="top:'+top+'px;left:'+lf+'">'+rh+'<div class="ft"><span>Pick: '+esc(pick)+'</span>'+st+'</div></div>'};
+  const CY=[70,210,350,490],SY=[140,420],FY=280;
+  let boxes="",qfW=[];
   P.keys.forEach((key,k)=>{
-    const pick=p[2][k];
-    const e=EV.find(x=>x.s&&teams(x).includes(key)&&x.d>="2026-12-30"&&x.d<"2027-01-03");
-    let d="Waiting",ok=null;
-    if(e){const w=e.s==="post"?(e.a[2]?e.a[0]:e.h[0]):null;
-      if(w){ok=w===pick;d=w+" won"}
-      else if(e.s==="in"){const a=e.a,b=e.h;d='<span class="live-dot"></span>'+esc(a[0])+" "+a[1]+" – "+esc(b[0])+" "+b[1]}
-      else d=(e.a[0]==="TBD"||e.h[0]==="TBD"?"vs TBD · ":esc(teams(e).join(" vs "))+" · ")+fmtT(e.d)}
-    if(ok===null&&lostBefore(pick)){ok=false;d="Eliminated"}
+    const slot=SLOTS.findIndex(s=>s[0]===key),[,x,y]=SLOTS[slot],pick=p[2][k];
+    const e=qfEv.find(z=>teams(z).includes(key));
+    const r1=find(x,y),w1=winOf(r1);
+    let opp=e?teams(e).find(t=>t!==key):null;if(!real(opp))opp=w1||(x+"/"+y);
+    const w=winOf(e);let ok=null;
+    if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
     if(ok)pts+=2;if(ok===null)left+=2;
-    h+=line(pick,d,2,ok)});
-  html+="<h2>Quarterfinals · 2 pts</h2><div class='rd'>"+h+"</div>";
-  const sfEv=EV.filter(x=>x.d>="2027-01-14"&&x.d<"2027-01-17");
-  h="";
-  p[3].forEach(pick=>{
-    const e=sfEv.find(x=>teams(x).includes(pick));let d="Waiting",ok=null;
-    if(e&&e.s==="post"){ok=side(e,pick)[2];d=ok?"Won":"Lost"}
-    else if(e&&e.s==="in")d='<span class="live-dot"></span>'+e.a[0]+" "+e.a[1]+" – "+e.h[0]+" "+e.h[1];
-    else if(lostBefore(pick)){ok=false;d="Eliminated"}
+    qfW[slot]=w;
+    boxes+=box(CY[slot],[opp,key],e,pick,ok,2,'0')});
+  const sfW=[];
+  const sfPick=[0,1].map(h=>p[3].find(t=>[p[2][P.keys.indexOf(SLOTS[h*2][0])],p[2][P.keys.indexOf(SLOTS[h*2+1][0])]].includes(t))||p[3][h]);
+  [0,1].forEach(h=>{
+    const A=qfW[h*2],B=qfW[h*2+1],pick=sfPick[h];
+    const e=sfEv.find(z=>(A&&teams(z).includes(A))||(B&&teams(z).includes(B)));
+    const w=winOf(e);let ok=null;
+    if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
     if(ok)pts+=3;if(ok===null)left+=3;
-    h+=line(pick,d,3,ok)});
-  html+="<h2>Semifinals · 3 pts</h2><div class='rd'>"+h+"</div>";
-  const ch=EV.find(x=>x.d>="2027-01-25"&&x.d<"2027-01-27"&&x.s==="post");
-  const cp=p[4];let d="Waiting",ok=null;
-  if(ch){ok=side(ch,cp)[2];d=ok?"Champion":"Lost"}
-  else if(lostBefore(cp)){ok=false;d="Eliminated"}
-  if(ok)pts+=6;if(ok===null)left+=6;
-  html+="<h2>Champion · 6 pts</h2><div class='rd'>"+line(cp,d,6,ok)+"</div>";
+    sfW[h]=w;
+    boxes+=box(SY[h],[A||null,B||null],e,pick,ok,3,'34.5%')});
+  {const pick=p[4],w=winOf(chEv&&chEv.s==="post"?chEv:null);let ok=null;
+    if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
+    if(ok)pts+=6;if(ok===null)left+=6;
+    boxes+=box(FY,[sfW[0]||null,sfW[1]||null],chEv,pick,ok,6,'69%')}
+  const c=(x1,x2,ys,ym)=>"M"+x1+" "+ys[0]+"H"+(x1+x2)/2+"V"+ys[1]+"M"+x1+" "+ys[1]+"H"+(x1+x2)/2+"M"+(x1+x2)/2+" "+ym+"H"+x2;
+  const H=560,paths=c(31,34.5,[CY[0],CY[1]],SY[0])+c(31,34.5,[CY[2],CY[3]],SY[1])+c(65.5,69,[SY[0],SY[1]],FY);
+  const hdr='<div class="hdr"><span style="left:0">Quarter-finals<br>2 pts</span><span style="left:34.5%">Semi-finals<br>3 pts</span><span style="left:69%">Title game<br>6 pts</span></div>';
+  const html='<div class="bk">'+hdr+'<div class="cv" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none"><path d="'+paths+'"/></svg>'+boxes+'</div></div><p class="note">Blue = '+esc(p[0])+'\u2019s pick. Green or red once the game is decided.</p>';
   return{pts,left,html};
 }
 
