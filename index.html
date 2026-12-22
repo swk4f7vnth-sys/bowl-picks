@@ -228,13 +228,13 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v17";
+const VER="v18";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
 const LAST={};let PEND=[];
 const sg=n=>n>0?"+"+n:""+n;
-const OPEN=new Set(),FX=new Set();let SCROLLED=false;let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=1,RK={};
+const OPEN=new Set();let SHOWFIN=false,SCROLLED=false;let ME=Math.max(0,P.players.findIndex(p=>p[0]===(localStorage.getItem("bp_me")||"Salt & Pepper")));let CUR=ME,GR=[],TAB=1,RK={};
 $("meSel").innerHTML=P.players.map((p,i)=>[p[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>'<option value="'+i+'">'+esc(n)+'</option>').join("");
 $("meSel").value=ME;
 $("meSel").onchange=e=>{ME=CUR=+e.target.value;try{localStorage.setItem("bp_me",P.players[ME][0])}catch(x){}render()};
@@ -292,15 +292,13 @@ function render(){
     return '<div class="g '+cls+(meter?' meterc':'')+(e&&e.id&&r.st!=="pre"?' tap':'')+'"'+(e&&e.id&&r.st!=="pre"?' data-gid="'+e.id+'" data-gi="'+i+'"':'')+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+' · '+n+'/'+P.players.length+' agree'+(diff?' · <span class="c-y">you: '+esc(mine?g[0]:g[2])+'</span>':'')+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   const ord=rows.slice().sort((a,b)=>a.g[3]<b.g[3]?-1:a.g[3]>b.g[3]?1:(a.r.e&&b.r.e?(a.r.e.d<b.r.e.d?-1:a.r.e.d>b.r.e.d?1:0):0)||a.i-b.i);
-  const mini=x=>{const {g,i,r}=x,b=+p[1][i],t=b?g[0]:g[2],sp=b?g[1]:-g[1],a=side(r.e,t),bb=other(r.e,t);
-    return '<div class="gf '+r.res+'" data-fx="'+i+'"><div class="n">'+esc(t)+'<small>'+sg(sp)+'</small></div><div class="sc">'+a[1]+'–'+bb[1]+'</div><div class="pts '+(r.res==="win"?"c-g":r.res==="push"?"c-y":"")+'">'+PTS[r.res]+'</div><span class="ch">›</span></div>'};
+  const vis=ord.filter(x=>SHOWFIN||x.r.st!=="post");
   let h1="",lastD="";
-  if(fin.length)h1+='<div class="fbar"><span>'+fin.length+' finished game'+(fin.length>1?'s':'')+'</span><button id="foldall">'+(fin.every(x=>FX.has(x.i))?'Fold all':'Show all')+'</button></div>';
-  ord.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+'</h2>'}
-    if(x.r.st==="post")h1+=FX.has(x.i)?card(x)+'<button class="fold" data-fx="'+x.i+'">Fold ▲</button>':mini(x);
-    else h1+=card(x)});
+  if(fin.length)h1+='<div class="fbar"><span>'+fin.length+' finished game'+(fin.length>1?'s':'')+(SHOWFIN?'':' hidden')+'</span><button id="foldall">'+(SHOWFIN?'Fold finished':'Show finished')+'</button></div>';
+  vis.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+'</h2>'}h1+=card(x)});
+  if(!vis.length)h1+='<p class="note">No games left to show.</p>';
   $("v1").innerHTML=h1;
-  if($("foldall"))$("foldall").onclick=()=>{if(fin.every(x=>FX.has(x.i)))FX.clear();else fin.forEach(x=>FX.add(x.i));render()};
+  if($("foldall"))$("foldall").onclick=()=>{SHOWFIN=!SHOWFIN;render()};
   $("v2").innerHTML=B.html;
   const gcard=({g,i,r0})=>{const e=r0.e,st=r0.st;
     const sd=b=>{const r=pr(i,b);return{b,t:b?g[0]:g[2],sp:b?g[1]:-g[1],ps:order.filter(pi=>+P.players[pi][1][i]===b),cl:st==="pre"?"":(r.res==="win"?"w":r.res==="lose"?"l":"")}};
@@ -321,7 +319,7 @@ function render(){
     if(el){el.style.setProperty("--p",pc+"%");el.style.setProperty("--cc","hsl("+hue+" 85% 45%)")}})));
   $("foot").textContent="Spreads from the 12/11 odds sheet. Scores from ESPN. "+p[0]+" tiebreak: "+p[5]+" pts. "+VER;
 }
-document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-fx]");if(f&&!DG){const i=+f.dataset.fx;FX.has(i)?FX.delete(i):FX.add(i);render();return}const x=e.target.closest&&e.target.closest("[data-gx]");if(x){const i=+x.dataset.gx;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);x.parentNode.classList.toggle("open");return}const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-gx]");if(x){const i=+x.dataset.gx;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);x.parentNode.classList.toggle("open");return}const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!side(e,t)[2])}
 const SH={"Boise State":"Boise","Texas Tech":"Tex Tech","Tennessee":"Tenn"};
@@ -443,7 +441,7 @@ function drawGame(d){
 }
 
 $("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
-function tab(n){TAB=n;[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
+function tab(n){if(n!==TAB)scrollTo(0,0);TAB=n;[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
 render();load();setInterval(load,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
