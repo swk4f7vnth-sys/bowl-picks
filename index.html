@@ -125,6 +125,8 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .cl{font-size:10px;color:var(--mu);text-align:center;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
 .dayh{position:relative}
 .g.live{scroll-margin-top:var(--hh,190px)}
+.fbar2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mu);font-size:14px}.fbar2 button{background:var(--tx);color:#000;border:0;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800}
+.fbar2.hide{display:none}
 .fbar{display:flex;justify-content:space-between;align-items:center;margin:12px 16px 4px;color:var(--mu);font-size:13px}
 .fbar button,.fold{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
 .fold{display:block;margin:-4px 12px 10px auto;color:var(--mu)}
@@ -162,6 +164,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   </div>
   <div class="sub"><span id="sub"></span><span id="upd"></span></div>
   <div class="myrow"><label for="meSel">My team</label><select id="meSel"></select></div>
+  <div class="fbar2 hide" id="finrow"></div>
 </div>
 <div id="v0" class="hide"></div>
 <div id="v1"></div>
@@ -196,6 +199,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 "players":[["Billy the Kid","0010101001100101001001101010001111011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",66],["Buckwheat","1011100001011110011011101110100101001000",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Georgia",71],["BuckwheatWTF?","1110010011010011100110010101000000010100",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",66],["Claire Voyant","0010110001111001000111101001100110111111",["Miami","Iowa","Georgia","Wake Forest"],["Georgia","Miami"],"Miami",59],["CW Moss","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",75],["Greg-A-Leg","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",49],["11th Man","1110110001010011100110010101000011101011",["Texas Tech","Iowa","BYU","Texas"],["Georgia","Notre Dame"],"Georgia",56],["LA","0011001110101000011001011110011110011011",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",77],["L-Dog","1011001101101010110001110011101100111010",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",48],["Macman Jones","0111001011010110100000000111001000011000",["Utah","Tennessee","Georgia","Wake Forest"],["Wake Forest","Utah"],"Utah",77],["Ron the Greek","1110101010100111110101000100100110001011",["Utah","Notre Dame","Georgia","Texas"],["Texas","Notre Dame"],"Texas",52],["Salt & Pepper","1111111111111111111111111111111111111111",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",52],["Shulee","0110110111010111000011101011110101101111",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",54],["Swami","1111010011010011000100110101000101110110",["Utah","Notre Dame","Georgia","Wake Forest"],["Wake Forest","Notre Dame"],"Wake Forest",58],["Rabid Vol-1","1010011000001100010011101011001110001010",["Texas Tech","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Georgia",44],["Rabid Vol-2","1000111101100111010010111010011100001110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Notre Dame"],"Georgia",56],["Paco de Pillo-1","0010011100101101001011100110101110101111",["Miami","Tennessee","Indiana","Texas"],["Georgia","Tennessee"],"Georgia",45],["Paco de Pillo-2","1000111011001001100011101011111111011111",["Utah","Tennessee","Georgia","Wake Forest"],["Georgia","Tennessee"],"Georgia",51],["CornMan's Coming","1010011000000111000011101001001110011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",50],["MRdV","0100111001101100001000010110111111001001",["Utah","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Tennessee",65],["Champ","0100110011010101010001111111010001010111",["Utah","Tennessee","Georgia","Texas"],["Georgia","Utah"],"Georgia",74]]}
 </script>
 <script>
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 const P=JSON.parse(document.getElementById('picks').textContent);
 let EV=[],src="",stamp=null;
 const $=id=>document.getElementById(id);
@@ -228,7 +232,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v19";
+const VER="v20";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -296,7 +300,8 @@ function render(){
     return '<div class="gf '+r.res+'" data-fx="'+i+'"><div class="n">'+esc(t)+'<small>'+sg(sp)+'</small></div><div class="sc">'+a[1]+'–'+bb[1]+'</div><div class="pts '+(r.res==="win"?"c-g":r.res==="push"?"c-y":"")+'">'+PTS[r.res]+'</div><span class="ch">›</span></div>'};
   const vis=ord.filter(x=>SHOWFIN||x.r.st!=="post");
   let h1="",lastD="";
-  if(fin.length)h1+='<div class="fbar"><span>'+fin.length+' finished game'+(fin.length>1?'s':'')+(SHOWFIN?'':' hidden')+'</span><button id="foldall">'+(SHOWFIN?'Fold finished':'Show finished')+'</button></div>';
+  $("finrow").innerHTML=fin.length?'<span>'+fin.length+' finished game'+(fin.length>1?'s':'')+(SHOWFIN?' shown':' hidden')+'</span><button id="foldall">'+(SHOWFIN?'Fold finished':'Show finished')+'</button>':"";
+  $("finrow").classList.toggle("hide",!fin.length||TAB!==1);
   vis.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+'</h2>'}h1+=x.r.st!=="post"?card(x):FX.has(x.i)?card(x)+'<button class="fold" data-fx="'+x.i+'">Fold ▲</button>':mini(x)});
   if(!vis.length)h1+='<p class="note">No games left to show.</p>';
   $("v1").innerHTML=h1;
@@ -442,8 +447,8 @@ function drawGame(d){
 }
 
 $("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
-function tab(n){if(n!==TAB)scrollTo(0,0);TAB=n;[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
-render();load();setInterval(load,60000);
+function tab(n){if(n!==TAB)scrollTo(0,0);TAB=n;$("finrow").classList.toggle("hide",n!==1||!$("finrow").innerHTML);[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
+render();scrollTo(0,0);load();setInterval(load,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
 </body>
