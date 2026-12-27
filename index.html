@@ -166,6 +166,25 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .bx .ft{display:flex;justify-content:space-between;gap:4px;padding:4px 7px;font-size:11px;color:var(--mu);background:#0d0d12}
 .bx .ft span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bx .ft b{font-weight:800}
+.pvc{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pvt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pvg{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:3px 12px}
+.pvn{font-size:30px;font-weight:800;letter-spacing:-1px}.pvnm{font-size:18px}.pvn2{font-size:15px;font-weight:800}
+.pvp{font-size:15px;line-height:1.4;margin-top:10px}.pvp.bad{color:var(--r)}
+.pvs2{font-size:13px;line-height:1.45;color:var(--mu);margin-top:8px}.pvs2 b{color:var(--tx)}
+.pvw{color:var(--mu);font-size:15px;padding:6px 0}
+.pvrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.pvrow:first-of-type{margin-top:6px}
+.pvrow small{display:block;color:var(--mu);font-size:12px;margin-top:3px;font-weight:500}
+.pvrow .sp{background:rgba(255,255,255,.1);border-radius:8px;padding:0 6px;font-size:14px;font-weight:700}
+.pvrow .mu{color:var(--mu);font-size:14px}
+.pvd{text-align:right;color:var(--mu);font-size:13px;white-space:nowrap;font-weight:700}
+.pvb{display:block;width:70px;height:5px;background:#23232b;border-radius:3px;margin-top:6px;margin-left:auto;overflow:hidden}.pvb i{display:block;height:100%;background:var(--g);border-radius:3px}
+.pvr{display:flex;align-items:flex-start;margin:4px 0 6px;position:relative}
+.pvr:before{content:"";position:absolute;left:5%;right:5%;top:15px;border-top:2px dashed #3a3a46}
+.pvr>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:11px;color:var(--mu);text-align:center;font-weight:700}
+.pvr b{width:30px;height:30px;border-radius:50%;background:#000;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx)}
+.pvr .fl svg{width:30px;height:30px;background:#000;color:var(--y);padding:3px}
 </style>
 </head>
 <body>
@@ -182,9 +201,10 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 <div id="v1"></div>
 <div id="v3" class="hide"></div>
 <div id="v2" class="hide"></div>
+<div id="v4" class="hide"></div>
 <div id="dv" class="dv hide"></div>
 <p class="note" id="foot"></p>
-<div class="tabs" id="tabs"><button id="t1" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 13l2.5 2.5L15.5 10"/></svg></i>My Picks</button><button id="t0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M3 21v-7h5v7"/><path d="M8 21V6h8v15"/><path d="M16 21v-9h5v9"/></svg></i>Leaderboard</button><button id="t3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".8"/><circle cx="3.5" cy="12" r=".8"/><circle cx="3.5" cy="18" r=".8"/></svg></i>By Game</button><button id="t2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h5M2 9h5M2 15h5M2 20h5M7 4v5M7 15v5M7 6.5h5M7 17.5h5M12 6.5v11M12 12h4M16 12h6"/></svg></i>Bracket</button></div>
+<div class="tabs" id="tabs"><button id="t1" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 13l2.5 2.5L15.5 10"/></svg></i>My Picks</button><button id="t0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M3 21v-7h5v7"/><path d="M8 21V6h8v15"/><path d="M16 21v-9h5v9"/></svg></i>Leaderboard</button><button id="t3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".8"/><circle cx="3.5" cy="12" r=".8"/><circle cx="3.5" cy="18" r=".8"/></svg></i>By Game</button><button id="t2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h5M2 9h5M2 15h5M2 20h5M7 4v5M7 15v5M7 6.5h5M7 17.5h5M12 6.5v11M12 12h4M16 12h6"/></svg></i>Bracket</button><button id="t4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><path d="M7 19h4a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h5"/><path d="M18 4v7"/><path d="M18 4h3l-1 1.5 1 1.5h-3"/></svg></i>Path</button></div>
 <script type="application/json" id="picks">
 {"games":[
 ["Kennesaw State",6.5,"Tulsa","2026-12-15",0],["Buffalo",11.5,"North Texas","2026-12-15",0],
@@ -227,7 +247,7 @@ async function load(){
   }catch(e){
     if(!EV.length)try{const c=JSON.parse(localStorage.getItem("bp"));EV=c.ev;stamp=c.t}catch(x){}
   }
-  src=stamp?"Updated "+ago(stamp):"no score data";render();
+  src=stamp?"Updated "+ago(stamp):"no score data";render();setTimeout(pvEnsure,1500);
 }
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+"m ago":Math.round(m/60)+"h ago"};
 const teams=e=>[e.a[0],e.h[0]];
@@ -244,7 +264,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v24";
+const VER="v25";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -271,7 +291,7 @@ function score(pi){
 }
 function render(){
   GR=P.games.map(grade);
-  const S=P.players.map((_,i)=>score(i));
+  const S=P.players.map((_,i)=>score(i));SS=S;
   const order=S.map((s,i)=>i).sort((a,b)=>S[b].tot-S[a].tot||S[b].max-S[a].max||P.players[a][0].localeCompare(P.players[b][0]));
   const rank=RK={};order.forEach((pi,k)=>{rank[pi]=k>0&&S[order[k-1]].tot===S[pi].tot?rank[order[k-1]]:k+1});
   const cur=S[CUR],p=P.players[CUR],B=cur.B;
@@ -341,6 +361,7 @@ function render(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>anim.forEach(([i,pc,hue])=>{
     const el=document.querySelector('.meterc[data-i="'+i+'"]');LAST[i]={p:pc,h:hue};
     if(el){el.style.setProperty("--p",pc+"%");el.style.setProperty("--cc","hsl("+hue+" 85% 45%)")}})));
+  if(TAB===4)pvRender();
   $("foot").textContent=(src?src+". ":"")+"Spreads from the 12/11 odds sheet. Scores from ESPN. "+p[0]+" tiebreak: "+p[5]+" pts. "+VER;
 }
 document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-fx]");if(f&&!DG){const i=+f.dataset.fx;FX.has(i)?FX.delete(i):FX.add(i);render();return}const x=e.target.closest&&e.target.closest("[data-gx]");if(x){const i=+x.dataset.gx;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);x.parentNode.classList.toggle("open");return}const r=e.target.closest&&e.target.closest(".tap2");if(r&&!DG){CUR=+r.dataset.pi;render();tab(1);scrollTo(0,0)}});
@@ -397,6 +418,195 @@ function bracket(p){
   const html='<div class="bk">'+hdr+'<div class="cv" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none"><path d="'+paths+'"/></svg>'+boxes+'</div></div><p class="note">Blue = '+esc(p[0])+'\u2019s pick. Green or red once the game is decided.</p>';
   return{pts,left,html};
 }
+
+// PV-CORE-START  (self-contained: runs in a worker or on the main thread)
+function pvRun(I){
+  const N=I.N,ME=I.me,G=I.games,PG=G.length,B=I.B,nB=I.nB,wb=I.wb,tb=I.tb,TG=I.tgrid,TW=I.tw;
+  const pts=(b,o)=>o===2?1:(b===o?2:0);
+  const outs=G.map(g=>g.push?[1,0,2]:[1,0]);
+  const pr=G.map(g=>g.push?[.475,.475,.05]:[.5,.5]);
+  const dp=G.map((g,j)=>outs[j].map(o=>{const a=new Int8Array(N);for(let k=0;k<N;k++)a[k]=pts(g.pick[k],o);return a}));
+  // rival order: highest current score first (cheap early exits)
+  const riv=[];for(let k=0;k<N;k++)if(k!==ME)riv.push(k);riv.sort((a,b)=>I.base[b]-I.base[a]);
+  const R=riv.length;
+  // tiebreak masks: bit i set when ME beats rival r if the title-game total is TG[i]
+  const mask=new Int32Array(N),eq=new Uint8Array(N);
+  for(let k=0;k<N;k++){let m=0;for(let i=0;i<TG.length;i++){if(Math.abs(tb[ME]-TG[i])<Math.abs(tb[k]-TG[i]))m|=(1<<i)}mask[k]=m;eq[k]=tb[k]===tb[ME]?1:0}
+  const lut=[0,1,2,3].map(by=>{const t=new Float64Array(256);for(let v=0;v<256;v++){let s=0;for(let i=0;i<8;i++)if(v&(1<<i))s+=TW[by*8+i];t[v]=s}return t});
+  const tbp=m=>lut[0][m&255]+lut[1][(m>>>8)&255]+lut[2][(m>>>16)&255]+lut[3][(m>>>24)&255];
+  const idx=new Int32Array(PG),sc=new Int32Array(N);
+  for(let k=0;k<N;k++){sc[k]=I.base[k];for(let j=0;j<PG;j++)sc[k]+=dp[j][0][k]}
+  const gW=G.map((g,j)=>new Float64Array(3)),gS=G.map(()=>new Float64Array(3)),gcW=G.map(()=>new Float64Array(3)),gcT=G.map(()=>new Float64Array(3));
+  const bS=new Float64Array(nB),bcW=new Float64Array(nB),bcT=new Float64Array(nB);
+  const blkBeat=new Float64Array(N),blkTie=new Float64Array(N),cBlk=new Float64Array(N);
+  let wWin=0,wTie=0,wTieOK=0,cWin=0,cTie=0,total=0,nScen=0;
+  const pa=new Float64Array(PG);
+  while(true){
+    let wa=1;for(let j=0;j<PG;j++)wa*=pr[j][idx[j]];
+    let swin=0,stie=0,stieOK=0,cw=0,ct=0;
+    const me0=sc[ME];
+    for(let b=0;b<nB;b++){
+      const bo=b*N,me=me0+B[bo+ME];let beat=0,tied=0,tm=-1,lone=-1,nb=0;
+      for(let q=0;q<R;q++){const r=riv[q],v=sc[r]+B[bo+r];
+        if(v>me){beat++;nb++;lone=r;if(nb>1)break}
+        else if(v===me){tied++;nb++;lone=r;tm=tm===-1?mask[r]:(tm&mask[r])}}
+      let succ=0;
+      if(nb===0){succ=1;swin+=wb[b];cw++;bS[b]+=wa;bcW[b]++}
+      else if(beat===0){let e=1;for(let q=0;q<R;q++){const r=riv[q];if(eq[r]&&sc[r]+B[bo+r]===me){e=.5;break}}
+        succ=tbp(tm)*e;stie+=wb[b];stieOK+=wb[b]*succ;ct++;bS[b]+=wa*succ;bcT[b]++}
+      if(nb===1){if(beat)blkBeat[lone]+=wa*wb[b];else blkTie[lone]+=wa*wb[b]}
+    }
+    const succA=swin+stieOK;
+    wWin+=wa*swin;wTie+=wa*stie;wTieOK+=wa*stieOK;cWin+=cw;cTie+=ct;total+=wa;nScen++;
+    for(let j=0;j<PG;j++){const o=outs[j][idx[j]];gS[j][o]+=wa*succA;gW[j][o]+=wa*swin;gcW[j][o]+=cw;gcT[j][o]+=ct}
+    // odometer
+    let j=0;
+    while(j<PG){const old=idx[j];idx[j]++;const len=outs[j].length;
+      if(idx[j]===len){idx[j]=0;const d0=dp[j][old],d1=dp[j][0];for(let k=0;k<N;k++)sc[k]+=d1[k]-d0[k];j++}
+      else{const d0=dp[j][old],d1=dp[j][idx[j]];for(let k=0;k<N;k++)sc[k]+=d1[k]-d0[k];break}}
+    if(j===PG)break;
+  }
+  return{outs,wWin,wTie,wTieOK,cWin,cTie,total,nScen,gS:gS.map(a=>[...a]),gW:gW.map(a=>[...a]),gcW:gcW.map(a=>[...a]),gcT:gcT.map(a=>[...a]),bS:[...bS],bcW:[...bcW],bcT:[...bcT],blkBeat:[...blkBeat],blkTie:[...blkTie]};
+}
+// PV-CORE-END
+
+// PV-PREP-START
+function pvPrep(ME){
+  const N=P.players.length,pts=(b,o)=>o===2?1:(b===o?2:0);
+  const base=new Array(N).fill(0),games=[],gi=[];
+  P.games.forEach((g,i)=>{const r=GR[i];
+    if(r.st==="post"){const o=r.res==="win"?1:r.res==="lose"?0:2;P.players.forEach((p,k)=>base[k]+=pts(+p[1][i],o))}
+    else{gi.push(i);games.push({pick:P.players.map(p=>+p[1][i]),push:Number.isInteger(P.games[i][1])})}});
+  const real=t=>t&&t!=="TBD";
+  const qfEv=EV.filter(x=>x.d>="2026-12-30"&&x.d<"2027-01-03"),sfEv=EV.filter(x=>x.d>="2027-01-14"&&x.d<"2027-01-17"),chEv=EV.find(x=>x.d>="2027-01-25"&&x.d<"2027-01-27");
+  const qf=SLOTS.map(([key,x,y])=>{const e=qfEv.find(z=>teams(z).includes(key));const w=winOf(e);
+    let opp=e?teams(e).find(t=>t!==key):null;if(!real(opp)){const w1=winOf(find(x,y));opp=w1||null}
+    return{key,opp,cand:w?[w]:(opp?[key,opp]:[key,x,y])}});
+  const sfFix=[0,1].map(h=>{const c=[...qf[h*2].cand,...qf[h*2+1].cand];return winOf(sfEv.find(z=>c.some(t=>teams(z).includes(t))))});
+  const chFix=winOf(chEv&&chEv.s==="post"?chEv:null);
+  const BS=[];
+  for(const a of qf[0].cand)for(const b of qf[1].cand)for(const c of qf[2].cand)for(const d of qf[3].cand){
+    const q=[a,b,c,d];
+    for(const s0 of(sfFix[0]?[sfFix[0]]:[a,b]))for(const s1 of(sfFix[1]?[sfFix[1]]:[c,d])){
+      if(sfFix[0]&&![a,b].includes(s0)||sfFix[1]&&![c,d].includes(s1))continue;
+      for(const ch of(chFix?[chFix]:[s0,s1])){if(chFix&&![s0,s1].includes(ch))continue;
+        let w=1/qf[0].cand.length/qf[1].cand.length/qf[2].cand.length/qf[3].cand.length;
+        if(!sfFix[0])w*=.5;if(!sfFix[1])w*=.5;if(!chFix)w*=.5;
+        BS.push({q,s:[s0,s1],ch,w})}}}
+  const pb=P.players.map(p=>{const qp=SLOTS.map(s=>p[2][P.keys.indexOf(s[0])]);
+    return{qp,sf:[0,1].map(h=>p[3].find(t=>[qp[h*2],qp[h*2+1]].includes(t))||p[3][h]),ch:p[4]}});
+  const nB=BS.length,Bm=new Int16Array(nB*N);
+  BS.forEach((s,j)=>pb.forEach((p,k)=>{let t=0;for(let i=0;i<4;i++)if(p.qp[i]===s.q[i])t+=2;for(let h=0;h<2;h++)if(p.sf[h]===s.s[h])t+=3;if(p.ch===s.ch)t+=6;Bm[j*N+k]=t}));
+  const tgrid=[],tw=[];let ts=0;for(let i=0;i<32;i++){const T=34+2*i;tgrid.push(T);const z=(T-58)/14,w=Math.exp(-z*z/2);tw.push(w);ts+=w}
+  return{I:{N,me:ME,base,games,B:Bm,nB,wb:BS.map(s=>s.w),tb:P.players.map(p=>p[5]),tgrid,tw:tw.map(w=>w/ts)},BS,gi,pb,qf,fixed:{sf:sfFix,ch:chFix}};
+}
+// PV-PREP-END
+
+// PV-UI-START
+let PV=null,PVBUSY=null,SS=null;
+const PVC={};
+function pvSig(PP){return[ME,PP.I.base.join(),PP.gi.join(),PP.BS.map(s=>s.q.join("")+s.s.join("")+s.ch).join("|")].join("#")}
+function pvEnsure(){
+  if(!SS)return;
+  const PP=pvPrep(ME),sig=pvSig(PP);
+  if(PVC[sig]){PV={PP,R:PVC[sig],sig};return}
+  try{const c=JSON.parse(localStorage.getItem("bp_pv"));if(c&&c.sig===sig){PVC[sig]=c.R;PV={PP,R:c.R,sig};return}}catch(e){}
+  if(PVBUSY===sig)return;
+  PVBUSY=sig;
+  const done=R=>{PVC[sig]=R;PVBUSY=null;try{localStorage.setItem("bp_pv",JSON.stringify({sig,R}))}catch(e){}pvEnsure();if(TAB===4)pvRender()};
+  try{
+    const w=new Worker(URL.createObjectURL(new Blob(["onmessage=function(e){postMessage("+pvRun.toString()+"(e.data))}"],{type:"text/javascript"})));
+    w.onmessage=e=>{w.terminate();done(e.data)};
+    w.onerror=()=>{w.terminate();setTimeout(()=>done(pvRun(PP.I)),50)};
+    w.postMessage(PP.I);
+  }catch(e){setTimeout(()=>done(pvRun(PP.I)),50)}
+}
+const pvPct=x=>x>=.095?Math.round(x*100)+"%":x>=.0095?(x*100).toFixed(1)+"%":x>0?"under 1%":"0%";
+const pvOdds=x=>x>=.15?"about "+Math.round(x*100)+"%":x>0?"about 1 in "+Math.round(1/x):"no chance";
+function pvTb(me,r){const a=P.players[me][5],b=P.players[r][5];if(a===b)return"same tiebreak number, so a true tie";const m=(a+b)/2;return b>a?"you win a tie if the title game has "+(Math.ceil(m)-1)+" points or fewer (yours "+a+", theirs "+b+")":"you win a tie if the title game has "+(Math.floor(m)+1)+" points or more (yours "+a+", theirs "+b+")"}
+function pvRender(){
+  const v=$("v4");if(!v||!SS)return;
+  pvEnsure();
+  const nme=P.players[ME][0];
+  if(!PV){v.innerHTML='<h2>Path to 1st</h2><div class="pvc"><div class="pvw"><span class="live-dot"></span>Working out every way the rest of the season can go…</div></div>';return}
+  const {PP,R}=PV,I=PP.I,N=I.N,nm=k=>P.players[k][0],S=SS,total=R.nScen*I.nB;
+  const clear=R.wWin,tie=R.wTie,tieOK=R.wTieOK,any=clear+tieOK;
+  const done=!I.games.length&&I.nB===1;
+  const myRank=RK[ME];
+  // ---- verdict
+  let tag,cls,line;
+  const lead=Object.keys(S).map(Number).filter(k=>k!==ME).sort((a,b)=>S[b].tot-S[a].tot)[0];
+  const gapTxt=S[lead].tot>S[ME].tot?(S[lead].tot-S[ME].tot)+" behind "+nm(lead):S[lead].tot===S[ME].tot?"tied with "+nm(lead):(S[ME].tot-S[lead].tot)+" ahead of "+nm(lead);
+  if(done){tag=myRank===1?"Winner":"Final";cls=myRank===1?"c-g":"c-y";line="Everything is decided. "+nme+" finished #"+myRank+"."}
+  else if(R.cWin===total){tag="Clinched";cls="c-g";line="Nothing left can catch "+nme+". 1st place is locked up."}
+  else if(R.cWin===0&&R.cTie===0){tag="Out of reach";cls="c-r";line="Even if every remaining pick of "+nme+"'s hit, someone still finishes ahead. 1st is gone."}
+  else{tag=R.cWin===0?"Tie only":any>=.6?"In control":any>=.25?"In the hunt":any>=.05?"Needs help":"Long shot";cls=any>=.25?"c-g":any>=.05?"c-y":"c-r";
+    line=(S[ME].tot>=S[lead].tot?nme+" is "+gapTxt:nme+" is "+gapTxt)+", with "+I.games.length+" game"+(I.games.length===1?"":"s")+" and the bracket left. "+(R.cWin===0?"The best that's left is a tie for 1st.":any<.05?"1st is still possible, but only if almost everything breaks right.":"1st is still in play.")}
+  let h='<h2>Path to 1st · '+esc(nme)+'</h2><div class="pvc"><div class="pvt"><span class="pvg '+cls+'">'+tag+'</span>'+(!done&&R.cWin!==total&&(R.cWin||R.cTie)?'<b class="pvn">'+pvOdds(any).replace("about ","~")+'</b>':'')+'</div><p class="pvp">'+esc(line)+'</p>';
+  if(!done&&R.cWin!==total&&(R.cWin||R.cTie))h+='<p class="pvs2">Chance of finishing 1st if every game is a coin flip: '+pvPct(clear)+' clear 1st'+(tie>0?' plus '+pvPct(tieOK)+' by winning a tiebreak':'')+'.</p>';
+  h+='</div>';
+  if(done||R.cWin===total||(!R.cWin&&!R.cTie)){v.innerHTML=h;return}
+  // ---- key rivals
+  const blk=k=>R.blkBeat[k]+R.blkTie[k],tb=R.blkBeat.reduce((a,x,k)=>a+x+R.blkTie[k],0)||1;
+  const keyR=[];for(let k=0;k<N;k++)if(k!==ME&&(S[k].tot>=S[ME].tot||blk(k)/tb>=.03))keyR.push(k);
+  keyR.sort((a,b)=>S[b].tot-S[a].tot||blk(b)-blk(a));
+  // ---- games
+  const mode=R.cWin>0?R.gcW:R.gcT,prOf=(j,o)=>I.games[j].push?(o===2?.05:.475):.5;
+  const rows=I.games.map((g,j)=>{const i=PP.gi[j],gm=P.games[i],my=+P.players[ME][1][i],t=my?gm[0]:gm[2],o=my?gm[2]:gm[0],sp=my?gm[1]:-gm[1];
+    const allowed=R.outs[j].filter(x=>mode[j][x]>0),must=!allowed.includes(1-my),pushOK=allowed.includes(2);
+    const a=R.gS[j][my],b=R.gS[j][1-my],share=a+b>0?a/(a+b):.5;
+    const against=keyR.filter(k=>+P.players[k][1][i]!==my);
+    return{j,i,t,o,sp,must,pushOK,share,against,d:gm[3],allowed}});
+  const must=rows.filter(r=>r.must).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.i-b.i);
+  const rest=rows.filter(r=>!r.must);
+  const big=rest.filter(r=>r.share>=.7).sort((a,b)=>b.share-a.share),mid=rest.filter(r=>r.share>=.56&&r.share<.7).sort((a,b)=>b.share-a.share),low=rest.filter(r=>r.share<.56);
+  const nm2=(r)=>esc(r.t)+' <span class="sp">'+sg(r.sp)+'</span>';
+  const who=r=>r.against.length?'<small>'+r.against.slice(0,3).map(k=>esc(nm(k))).join(", ")+(r.against.length>3?" +"+(r.against.length-3):"")+' on the other side</small>':'';
+  const bar=s=>'<i class="pvb"><i style="width:'+Math.round(s*100)+'%"></i></i>';
+  if(must.length){
+    let pm=1;must.forEach(r=>{pm*=r.allowed.reduce((a,o)=>a+prOf(r.j,o),0)});
+    const route=must.length<=7?'<div class="pvr">'+must.map((r,n)=>'<div><b>'+(n+1)+'</b><span>'+esc(SH[r.t]||r.t)+'</span></div>').join("")+'<div class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h12l-3 4 3 4H6"/></svg><span>1st</span></div></div>':"";
+    h+='<h2>You have to win</h2><div class="pvc">'+route+'<p class="pvp">'+(R.cWin>0?'To finish clear 1st, every one of these has to go your way. Miss one and someone ends up ahead or tied.':'To get even a tie for 1st, every one of these has to go your way.')+'</p>'+must.map(r=>'<div class="pvrow"><div><b>'+nm2(r)+'</b> <span class="mu">vs '+esc(r.o)+'</span>'+(r.pushOK?'<small>A push is OK too</small>':'')+who(r)+'</div><div class="pvd">'+fmtD(r.d)+'</div></div>').join("")+
+      (R.cWin>0&&pm>0?'<p class="pvs2">Even with all '+(must.length===1?'of it':must.length)+' done, you finish clear 1st only about '+pvOdds(Math.min(1,clear/pm)).replace("about ","")+' of the time. The rest depends on what follows.</p>':'')+'</div>';
+  }
+  if(big.length||mid.length){
+    h+='<h2>Then you need these</h2><div class="pvc"><p class="pvp">Share of your winning paths where it goes your way. Higher means the more it matters.</p>'+big.concat(mid).map(r=>'<div class="pvrow"><div><b>'+nm2(r)+'</b> <span class="mu">vs '+esc(r.o)+'</span>'+who(r)+'</div><div class="pvd">'+Math.round(r.share*100)+'%'+bar(r.share)+'</div></div>').join("")+'</div>'}
+  // ---- bracket
+  const bsum=(f)=>{let a=0,w=0;PP.BS.forEach((s,b)=>{if(f(s)){a+=s.w*R.bS[b];w+=s.w}});return[a,w]};
+  const tot=bsum(()=>true)[0]||1;
+  const alive=b=>R.bcW[b]+R.bcT[b]>0;
+  const chTeams=[...new Set(PP.BS.map(s=>s.ch))];
+  const ch=chTeams.map(t=>({t,s:bsum(s=>s.ch===t)[0]/tot,dead:!PP.BS.some((s,b)=>s.ch===t&&alive(b))})).sort((a,b)=>b.s-a.s);
+  const deadCh=ch.filter(x=>x.dead),liveCh=ch.filter(x=>!x.dead&&x.s>=.01);
+  let bh="";
+  PP.qf.forEach((q,s)=>{if(q.cand.length<2)return;const a=q.cand.map(t=>({t,s:bsum(x=>x.q[s]===t)[0]/tot,pick:P.players[ME][2][P.keys.indexOf(SLOTS[s][0])]===t}));
+    const best=a.slice().sort((x,y)=>y.s-x.s)[0];
+    bh+='<div class="pvrow"><div><b>'+a.map(x=>esc(x.t)).join(" vs ")+'</b>'+(best.s>=.58?'<small>Root for '+esc(best.t)+(best.pick?' (your pick)':'')+'</small>':'<small>Either way</small>')+'</div><div class="pvd">'+(best.s>=.58?Math.round(best.s*100)+'%'+bar(best.s):'')+'</div></div>'});
+  if(deadCh.length||liveCh.length||bh){
+    h+='<h2>Bracket</h2><div class="pvc">';
+    if(deadCh.length)h+='<p class="pvp bad">'+deadCh.map(x=>esc(x.t)).join(" or ")+' winning the title ends it. Anyone who picked '+(deadCh.length>1?'them':'it')+' gains too much on you.</p>';
+    if(bh)h+='<p class="pvp">Quarter-finals: who to pull for</p>'+bh;
+    if(liveCh.length)h+='<p class="pvp" style="margin-top:12px">Best champions for you</p>'+liveCh.slice(0,4).map(x=>'<div class="pvrow"><div><b>'+esc(x.t)+'</b>'+(P.players[ME][4]===x.t?'<small>your pick</small>':'')+'</div><div class="pvd">'+Math.round(x.s*100)+'%'+bar(x.s)+'</div></div>').join("");
+    h+='</div>'}
+  if(low.length)h+='<h2>Barely matters</h2><div class="pvc"><p class="pvp">'+low.map(r=>esc(r.t)).join(", ")+'. Whichever way these go, your chances barely move.</p></div>';
+  // ---- rivals
+  if(keyR.length){
+    h+='<h2>Who you are chasing</h2>';
+    keyR.slice(0,6).forEach(k=>{
+      const gap=S[k].tot-S[ME].tot,sp=rows.filter(r=>+P.players[k][1][r.i]!==+P.players[ME][1][r.i]);
+      const a=PP.pb[ME],c=PP.pb[k];const diff=[];SLOTS.forEach((s,q)=>{if(a.qp[q]!==c.qp[q])diff.push(c.qp[q])});
+      const bd=[];let mx=-99,mn=99;PP.BS.forEach((s,b)=>{const d=I.B[b*N+ME]-I.B[b*N+k];if(d>mx)mx=d;if(d<mn)mn=d});
+      const sameB=mx===0&&mn===0;
+      h+='<div class="pvc"><div class="pvt"><b class="pvnm">'+esc(nm(k))+'</b><span class="pvn2 '+(gap>0?'c-r':gap<0?'c-g':'c-y')+'">'+(gap>0?gap+' ahead':gap<0?(-gap)+' behind':'tied')+'</span></div>'+
+        '<p class="pvp">'+(gap>0?'You have to outscore them by more than '+gap+' from here.':gap<0?'They pass you if they outscore you by more than '+(-gap)+'.':'Whoever outscores the other from here wins.')+'</p>'+
+        '<p class="pvs2"><b>Games:</b> '+(sp.length?'you split on '+sp.length+' ('+sp.map(r=>esc(SH[r.t]||r.t)).join(", ")+'). Each one you win is +2 on them, each you lose is −2.':'you picked the same side in every game left, so nothing can change here.')+'</p>'+
+        '<p class="pvs2"><b>Bracket:</b> '+(sameB?'identical results for you both, so it can\u2019t move the gap.':'you can gain up to '+Math.max(mx,0)+' on them and they can gain up to '+Math.max(-mn,0)+' on you.')+'</p>'+
+        '<p class="pvs2"><b>Tiebreak:</b> '+pvTb(ME,k)+'.</p></div>'});
+  }
+  h+='<p class="note">Odds assume every game is a coin flip (a push on whole-number spreads is about 5%) and a title game total near 58 points. Real odds differ, but who has to win what does not. Tiebreak is assumed to be closest to the title game total. Updates itself as games finish.</p>';
+  v.innerHTML=h;
+}
+// PV-UI-END
 
 // ---------- game detail ----------
 const SUM="https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=";
@@ -464,8 +674,8 @@ function drawGame(d){
   $("bk").onclick=closeGame;$("dv").scrollTop=keep;
 }
 
-$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);
-function tab(n){if(n!==TAB)scrollTo(0,0);else scrollTo({top:0,behavior:"smooth"});TAB=n;$("finrow").classList.toggle("hide",n!==1||!$("finrow").innerHTML);[0,1,2,3].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)})}
+$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("t4").onclick=()=>tab(4);
+function tab(n){if(n!==TAB)scrollTo(0,0);else scrollTo({top:0,behavior:"smooth"});TAB=n;$("finrow").classList.toggle("hide",n!==1||!$("finrow").innerHTML);[0,1,2,3,4].forEach(i=>{$("v"+i).classList.toggle("hide",n!==i);$("t"+i).classList.toggle("on",n===i)});if(n===4)pvRender()}
 render();scrollTo(0,0);load();setInterval(load,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 </script>
