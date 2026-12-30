@@ -166,25 +166,37 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .bx .ft{display:flex;justify-content:space-between;gap:4px;padding:4px 7px;font-size:11px;color:var(--mu);background:#0d0d12}
 .bx .ft span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bx .ft b{font-weight:800}
-.pvc{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.pvt{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pvg{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:3px 12px}
-.pvn{font-size:30px;font-weight:800;letter-spacing:-1px}.pvnm{font-size:18px}.pvn2{font-size:15px;font-weight:800}
-.pvp{font-size:15px;line-height:1.4;margin-top:10px}.pvp.bad{color:var(--r)}
-.pvs2{font-size:13px;line-height:1.45;color:var(--mu);margin-top:8px}.pvs2 b{color:var(--tx)}
-.pvw{color:var(--mu);font-size:15px;padding:6px 0}
-.pvrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
-.pvrow:first-of-type{margin-top:6px}
-.pvrow small{display:block;color:var(--mu);font-size:12px;margin-top:3px;font-weight:500}
-.pvrow .sp{background:rgba(255,255,255,.1);border-radius:8px;padding:0 6px;font-size:14px;font-weight:700}
-.pvrow .mu{color:var(--mu);font-size:14px}
+.pvh{margin:12px 12px 6px;border-radius:20px;padding:16px 16px 14px;border:1px solid var(--line);background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--pc) 22%,transparent),#101015 60%);--pc:#888;box-shadow:0 0 22px color-mix(in srgb,var(--pc) 18%,transparent)}
+.pvh.k-g{--pc:var(--g)}.pvh.k-y{--pc:var(--y)}.pvh.k-r{--pc:var(--r)}
+.pvh1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pvh small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.pvg{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--pc);color:var(--pc);border-radius:999px;padding:3px 12px}
+.pvbig{font-size:46px;font-weight:900;letter-spacing:-2px;line-height:.95;color:var(--pc);text-shadow:0 0 18px color-mix(in srgb,var(--pc) 45%,transparent)}
+.pvc{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px 12px}
+.pvt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}.pvt b{font-size:19px}
+.pvn2{font-size:15px;font-weight:800}
+.pvp{font-size:15px;line-height:1.4;margin-top:10px}
+.pvs2{font-size:13px;line-height:1.45;color:var(--mu);margin-top:10px}
+.pvrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.pvp+.pvrow{margin-top:8px}
+.pvm{flex:1;min-width:0}.pvm>b{display:block;font-size:17px}.pvm .mu{color:var(--mu);font-size:13px;display:block;margin-top:2px}
+.pvm small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
+.pvrow .sp{background:rgba(255,255,255,.1);border-radius:8px;padding:0 6px;font-size:14px;font-weight:700;margin-left:4px}
+.pvnum{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:14px}
+.pvx{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.pvdash{width:12px;height:2px;background:#555;border-radius:1px}
+.pvi{width:22px;height:22px;flex:none;color:var(--mu)}.pvi.c-g{color:var(--g)}.pvi.c-r{color:var(--r)}
 .pvd{text-align:right;color:var(--mu);font-size:13px;white-space:nowrap;font-weight:700}
-.pvb{display:block;width:70px;height:5px;background:#23232b;border-radius:3px;margin-top:6px;margin-left:auto;overflow:hidden}.pvb i{display:block;height:100%;background:var(--g);border-radius:3px}
-.pvr{display:flex;align-items:flex-start;margin:4px 0 6px;position:relative}
-.pvr:before{content:"";position:absolute;left:5%;right:5%;top:15px;border-top:2px dashed #3a3a46}
-.pvr>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:11px;color:var(--mu);text-align:center;font-weight:700}
-.pvr b{width:30px;height:30px;border-radius:50%;background:#000;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx)}
-.pvr .fl svg{width:30px;height:30px;background:#000;color:var(--y);padding:3px}
+.pvb{display:block;width:70px;height:6px;background:#23232b;border-radius:3px;margin-top:6px;margin-left:auto;overflow:hidden}.pvb i{display:block;height:100%;background:var(--g);border-radius:3px}
+.pvpills{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.pvpills span{background:#1c1c24;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--mu)}
+.pvl{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--mu);margin-top:10px}.pvl b{color:var(--tx)}.pvl .pvi{margin-top:1px}
+.pvr{display:flex;align-items:flex-start;margin:18px 0 4px;position:relative}
+.pvr:before{content:"";position:absolute;left:6%;right:6%;top:15px;border-top:2px dashed color-mix(in srgb,var(--pc) 55%,#222)}
+.pvr>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:11px;color:var(--mu);text-align:center;font-weight:700}
+.pvr b{width:30px;height:30px;border-radius:50%;background:#000;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx);box-shadow:0 0 10px rgba(10,132,255,.5)}
+.pvr u{display:block;width:30px;height:30px}
+.pvr .st u{border-radius:50%;background:#fff;border:3px solid var(--b);box-shadow:0 0 14px 3px var(--b);transform:scale(.7)}
+.pvr .fl u{border-radius:6px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border:1px solid #444}
 </style>
 </head>
 <body>
@@ -228,7 +240,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 ["Oklahoma",-4,"Wisconsin","2027-01-02",0],["Louisiana Tech",3,"Memphis","2027-01-02",0],
 ["North Dakota State",-10,"Ohio","2027-01-02",0],["LSU",-6.5,"Iowa State","2027-01-02",0]],
 "keys":["Utah","Notre Dame","Georgia","Wake Forest"],
-"players":[["Billy the Kid","0010101001100101001001101010001111011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",66],["Buckwheat","1011100001011110011011101110100101001000",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Georgia",71],["BuckwheatWTF?","1110010011010011100110010101000000010100",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",66],["Claire Voyant","0010110001111001000111101001100110111111",["Miami","Iowa","Georgia","Wake Forest"],["Georgia","Miami"],"Miami",59],["CW Moss","1101000010110111110101110111111101111110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",51],["Greg-A-Leg","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",49],["11th Man","1110110001010011100110010101000011101011",["Texas Tech","Iowa","BYU","Texas"],["Georgia","Notre Dame"],"Georgia",56],["LA","0011001110101000011001011110011110011011",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",77],["L-Dog","1011001101101010110001110011101100111010",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",48],["Macman Jones","0111001011010110100000000111001000011000",["Utah","Tennessee","Georgia","Wake Forest"],["Wake Forest","Utah"],"Utah",77],["Ron the Greek","1110101010100111110101000100100110001011",["Utah","Notre Dame","Georgia","Texas"],["Texas","Notre Dame"],"Texas",52],["Salt & Pepper","1111111111111111111111111111111111111111",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",52],["Shulee","0110110111010111000011101011110101101111",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",54],["Swami","1111010011010011000100110101000101110110",["Utah","Notre Dame","Georgia","Wake Forest"],["Wake Forest","Notre Dame"],"Wake Forest",58],["Rabid Vol-1","1010011000001100010011101011001110001010",["Texas Tech","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Georgia",44],["Rabid Vol-2","1000111101100111010010111010011100001110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Notre Dame"],"Georgia",56],["Paco de Pillo-1","0010011100101101001011100110101110101111",["Miami","Tennessee","Indiana","Texas"],["Georgia","Tennessee"],"Georgia",45],["Paco de Pillo-2","1000111011001001100011101011111111011111",["Utah","Tennessee","Georgia","Wake Forest"],["Georgia","Tennessee"],"Georgia",51],["CornMan's Coming","1010011000000111000011101001001110011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",50],["MRdV","0100111001101100001000010110111111001001",["Utah","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Tennessee",65],["Champ","0100110011010101010001111111010001010111",["Utah","Tennessee","Georgia","Texas"],["Georgia","Utah"],"Georgia",74]]}
+"players":[["Billy the Kid","0010101001100101001001101010001111011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",66],["Buckwheat","1011100001011110011011101110100101001000",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Georgia",71],["BuckwheatWTF?","1110010011010011100110010101000000010100",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",66],["Claire Voyant","0010110001111001000111101001100110111111",["Miami","Iowa","Georgia","Wake Forest"],["Georgia","Miami"],"Miami",59],["CW Moss","1101000010110111110101110111111101111110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",51],["Greg-A-Leg","1001000011100011110101000010010101100010",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",49],["11th Man","1110110001010011100110010101000011101011",["Texas Tech","Iowa","BYU","Texas"],["Georgia","Notre Dame"],"Georgia",56],["LA","0011001110101000011001011110011110011011",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",77],["L-Dog","1011001101101010110001110011101100111010",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",48],["Macman Jones","0111001011010110100000000111001000011000",["Utah","Tennessee","Georgia","Wake Forest"],["Wake Forest","Utah"],"Utah",77],["Ron the Greek","1110101010100111110101000100100110001011",["Utah","Notre Dame","Georgia","Texas"],["Texas","Notre Dame"],"Texas",52],["Salt & Pepper","1111111111111111111111111111111111111111",["Utah","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",52],["Shulee","0110110111010111000011101011110101101111",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Utah"],"Utah",54],["Swami","1111010011010011000100110101000101110110",["Utah","Notre Dame","Georgia","Wake Forest"],["Wake Forest","Notre Dame"],"Wake Forest",58],["Rabid Vol-1","1010011000001100010011101011001110001010",["Texas Tech","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Georgia",44],["Rabid Vol-2","1000111101100111010010111010011100001110",["Utah","Notre Dame","Georgia","Wake Forest"],["Georgia","Notre Dame"],"Georgia",56],["Paco de Pillo-1","0010011100101101001011100110101110101111",["Miami","Tennessee","Texas Tech","Texas"],["Georgia","Tennessee"],"Georgia",45],["Paco de Pillo-2","1000111011001001100011101011111111011111",["Utah","Tennessee","Georgia","Wake Forest"],["Georgia","Tennessee"],"Georgia",51],["CornMan's Coming","1010011000000111000011101001001110011011",["Miami","Notre Dame","Georgia","Texas"],["Georgia","Notre Dame"],"Georgia",50],["MRdV","0100111001101100001000010110111111001001",["Utah","Tennessee","Georgia","Texas"],["Georgia","Tennessee"],"Tennessee",65],["Champ","0100110011010101010001111111010001010111",["Utah","Tennessee","Georgia","Texas"],["Georgia","Utah"],"Georgia",74]]}
 </script>
 <script>
 if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -264,7 +276,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v25";
+const VER="v26";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -522,88 +534,91 @@ function pvEnsure(){
   }catch(e){setTimeout(()=>done(pvRun(PP.I)),50)}
 }
 const pvPct=x=>x>=.095?Math.round(x*100)+"%":x>=.0095?(x*100).toFixed(1)+"%":x>0?"under 1%":"0%";
-const pvOdds=x=>x>=.15?"about "+Math.round(x*100)+"%":x>0?"about 1 in "+Math.round(1/x):"no chance";
-function pvTb(me,r){const a=P.players[me][5],b=P.players[r][5];if(a===b)return"same tiebreak number, so a true tie";const m=(a+b)/2;return b>a?"you win a tie if the title game has "+(Math.ceil(m)-1)+" points or fewer (yours "+a+", theirs "+b+")":"you win a tie if the title game has "+(Math.floor(m)+1)+" points or more (yours "+a+", theirs "+b+")"}
+const pvBig=x=>x>=.15?Math.round(x*100)+"%":x>0?"1 in "+Math.round(1/x):"0%";
+const PVI={
+ flag:'<path d="M6 21V4"/><path d="M6 4h12l-3 4 3 4H6"/>',
+ split:'<circle cx="4.5" cy="12" r="1.6"/><path d="M7 12h3"/><path d="M10 12l7-5"/><path d="M10 12l7 5"/><circle cx="19" cy="6.5" r="1.6"/><circle cx="19" cy="17.5" r="1.6"/>',
+ bracket:'<path d="M2 4h5M2 9h5M2 15h5M2 20h5M7 4v5M7 15v5M7 6.5h5M7 17.5h5M12 6.5v11M12 12h4M16 12h6"/>',
+ scale:'<path d="M3 12h18"/><path d="M3 8v8"/><path d="M21 8v8"/><path d="M12 9v6"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const pvIc=(k,c)=>'<svg class="pvi '+(c||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PVI[k]+'</svg>';
+function pvTb(me,r){const a=P.players[me][5],b=P.players[r][5];if(a===b)return"Same tiebreak number as you, so a tie stays a tie.";const m=(a+b)/2;return b>a?"You win a tie if the title game has "+(Math.ceil(m)-1)+" points or fewer.":"You win a tie if the title game has "+(Math.floor(m)+1)+" points or more."}
 function pvRender(){
   const v=$("v4");if(!v||!SS)return;
   pvEnsure();
   const nme=P.players[ME][0];
-  if(!PV){v.innerHTML='<h2>Path to 1st</h2><div class="pvc"><div class="pvw"><span class="live-dot"></span>Working out every way the rest of the season can go…</div></div>';return}
+  if(!PV){v.innerHTML='<div class="pvh"><small>Path to 1st</small><p class="pvp"><span class="live-dot"></span>Working out every way the rest of the season can go…</p></div>';return}
   const {PP,R}=PV,I=PP.I,N=I.N,nm=k=>P.players[k][0],S=SS,total=R.nScen*I.nB;
   const clear=R.wWin,tie=R.wTie,tieOK=R.wTieOK,any=clear+tieOK;
-  const done=!I.games.length&&I.nB===1;
-  const myRank=RK[ME];
-  // ---- verdict
-  let tag,cls,line;
+  const done=!I.games.length&&I.nB===1,myRank=RK[ME];
   const lead=Object.keys(S).map(Number).filter(k=>k!==ME).sort((a,b)=>S[b].tot-S[a].tot)[0];
   const gapTxt=S[lead].tot>S[ME].tot?(S[lead].tot-S[ME].tot)+" behind "+nm(lead):S[lead].tot===S[ME].tot?"tied with "+nm(lead):(S[ME].tot-S[lead].tot)+" ahead of "+nm(lead);
-  if(done){tag=myRank===1?"Winner":"Final";cls=myRank===1?"c-g":"c-y";line="Everything is decided. "+nme+" finished #"+myRank+"."}
-  else if(R.cWin===total){tag="Clinched";cls="c-g";line="Nothing left can catch "+nme+". 1st place is locked up."}
-  else if(R.cWin===0&&R.cTie===0){tag="Out of reach";cls="c-r";line="Even if every remaining pick of "+nme+"'s hit, someone still finishes ahead. 1st is gone."}
-  else{tag=R.cWin===0?"Tie only":any>=.6?"In control":any>=.25?"In the hunt":any>=.05?"Needs help":"Long shot";cls=any>=.25?"c-g":any>=.05?"c-y":"c-r";
-    line=(S[ME].tot>=S[lead].tot?nme+" is "+gapTxt:nme+" is "+gapTxt)+", with "+I.games.length+" game"+(I.games.length===1?"":"s")+" and the bracket left. "+(R.cWin===0?"The best that's left is a tie for 1st.":any<.05?"1st is still possible, but only if almost everything breaks right.":"1st is still in play.")}
-  let h='<h2>Path to 1st · '+esc(nme)+'</h2><div class="pvc"><div class="pvt"><span class="pvg '+cls+'">'+tag+'</span>'+(!done&&R.cWin!==total&&(R.cWin||R.cTie)?'<b class="pvn">'+pvOdds(any).replace("about ","~")+'</b>':'')+'</div><p class="pvp">'+esc(line)+'</p>';
-  if(!done&&R.cWin!==total&&(R.cWin||R.cTie))h+='<p class="pvs2">Chance of finishing 1st if every game is a coin flip: '+pvPct(clear)+' clear 1st'+(tie>0?' plus '+pvPct(tieOK)+' by winning a tiebreak':'')+'.</p>';
-  h+='</div>';
-  if(done||R.cWin===total||(!R.cWin&&!R.cTie)){v.innerHTML=h;return}
-  // ---- key rivals
+  let tag,col,big="",line;
+  const alive=R.cWin>0||R.cTie>0;
+  if(done){tag=myRank===1?"Winner":"Final";col=myRank===1?"g":"y";line="Everything is decided. You finished #"+myRank+"."}
+  else if(R.cWin===total){tag="Clinched";col="g";big="1st";line="Nothing left can catch you."}
+  else if(!alive){tag="Out of reach";col="r";big="Out";line="Even if every pick left hits, someone finishes ahead."}
+  else{tag=R.cWin===0?"Tie only":any>=.6?"In control":any>=.25?"In the hunt":any>=.05?"Needs help":"Long shot";col=any>=.25?"g":any>=.05?"y":"r";big=pvBig(any);
+    line="You're "+gapTxt+" with "+I.games.length+" game"+(I.games.length===1?"":"s")+" and the bracket left. "+(R.cWin===0?"The best that's left is a tie for 1st, decided by the tiebreak.":any<.05?"1st is still possible, but only if almost everything breaks right.":"1st is still in play.")}
   const blk=k=>R.blkBeat[k]+R.blkTie[k],tb=R.blkBeat.reduce((a,x,k)=>a+x+R.blkTie[k],0)||1;
   const keyR=[];for(let k=0;k<N;k++)if(k!==ME&&(S[k].tot>=S[ME].tot||blk(k)/tb>=.03))keyR.push(k);
   keyR.sort((a,b)=>S[b].tot-S[a].tot||blk(b)-blk(a));
-  // ---- games
   const mode=R.cWin>0?R.gcW:R.gcT,prOf=(j,o)=>I.games[j].push?(o===2?.05:.475):.5;
-  const rows=I.games.map((g,j)=>{const i=PP.gi[j],gm=P.games[i],my=+P.players[ME][1][i],t=my?gm[0]:gm[2],o=my?gm[2]:gm[0],sp=my?gm[1]:-gm[1];
+  const rows=alive&&R.cWin!==total&&!done?I.games.map((g,j)=>{const i=PP.gi[j],gm=P.games[i],my=+P.players[ME][1][i],t=my?gm[0]:gm[2],o=my?gm[2]:gm[0],sp=my?gm[1]:-gm[1];
     const allowed=R.outs[j].filter(x=>mode[j][x]>0),must=!allowed.includes(1-my),pushOK=allowed.includes(2);
     const a=R.gS[j][my],b=R.gS[j][1-my],share=a+b>0?a/(a+b):.5;
-    const against=keyR.filter(k=>+P.players[k][1][i]!==my);
-    return{j,i,t,o,sp,must,pushOK,share,against,d:gm[3],allowed}});
+    return{j,i,t,o,sp,must,pushOK,share,d:gm[3],allowed,against:keyR.filter(k=>+P.players[k][1][i]!==my)}}):[];
   const must=rows.filter(r=>r.must).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.i-b.i);
   const rest=rows.filter(r=>!r.must);
-  const big=rest.filter(r=>r.share>=.7).sort((a,b)=>b.share-a.share),mid=rest.filter(r=>r.share>=.56&&r.share<.7).sort((a,b)=>b.share-a.share),low=rest.filter(r=>r.share<.56);
-  const nm2=(r)=>esc(r.t)+' <span class="sp">'+sg(r.sp)+'</span>';
-  const who=r=>r.against.length?'<small>'+r.against.slice(0,3).map(k=>esc(nm(k))).join(", ")+(r.against.length>3?" +"+(r.against.length-3):"")+' on the other side</small>':'';
-  const bar=s=>'<i class="pvb"><i style="width:'+Math.round(s*100)+'%"></i></i>';
+  const big2=rest.filter(r=>r.share>=.56).sort((a,b)=>b.share-a.share),low=rest.filter(r=>r.share<.56);
+  const sp=r=>'<span class="sp">'+sg(r.sp)+'</span>';
+  const who=r=>r.against.length?'<small>'+r.against.slice(0,3).map(k=>esc(nm(k))).join(", ")+(r.against.length>3?" +"+(r.against.length-3):"")+' took the other side</small>':'';
+  const meter=s=>'<i class="pvb"><i style="width:'+Math.round(s*100)+'%"></i></i>';
+  let pm=1;must.forEach(r=>{pm*=r.allowed.reduce((a,o)=>a+prOf(r.j,o),0)});
+  // ---- hero
+  let h='<div class="pvh k-'+col+'"><div class="pvh1"><div><small>Path to 1st</small><span class="pvg">'+tag+'</span></div>'+(big?'<b class="pvbig">'+big+'</b>':'')+'</div>';
+  if(must.length&&must.length<=7)h+='<div class="pvr"><div class="st"><u></u><span>You</span></div>'+must.map((r,n)=>'<div><b>'+(n+1)+'</b><span>'+esc(SH[r.t]||r.t)+'</span></div>').join("")+'<div class="fl"><u></u><span>1st</span></div></div>';
+  h+='<p class="pvp">'+esc(line)+'</p>';
+  if(alive&&R.cWin!==total&&!done)h+='<p class="pvs2">If every game were a coin flip: '+(clear>0?pvPct(clear)+' clear 1st':'no way to finish clear 1st')+(tie>0?', '+pvPct(tieOK)+' by winning a tiebreak':'')+'.</p>';
+  h+='</div>';
+  if(!rows.length&&!(alive&&R.cWin!==total&&!done)){v.innerHTML=h;return}
+  // ---- must win
   if(must.length){
-    let pm=1;must.forEach(r=>{pm*=r.allowed.reduce((a,o)=>a+prOf(r.j,o),0)});
-    const route=must.length<=7?'<div class="pvr">'+must.map((r,n)=>'<div><b>'+(n+1)+'</b><span>'+esc(SH[r.t]||r.t)+'</span></div>').join("")+'<div class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h12l-3 4 3 4H6"/></svg><span>1st</span></div></div>':"";
-    h+='<h2>You have to win</h2><div class="pvc">'+route+'<p class="pvp">'+(R.cWin>0?'To finish clear 1st, every one of these has to go your way. Miss one and someone ends up ahead or tied.':'To get even a tie for 1st, every one of these has to go your way.')+'</p>'+must.map(r=>'<div class="pvrow"><div><b>'+nm2(r)+'</b> <span class="mu">vs '+esc(r.o)+'</span>'+(r.pushOK?'<small>A push is OK too</small>':'')+who(r)+'</div><div class="pvd">'+fmtD(r.d)+'</div></div>').join("")+
-      (R.cWin>0&&pm>0?'<p class="pvs2">Even with all '+(must.length===1?'of it':must.length)+' done, you finish clear 1st only about '+pvOdds(Math.min(1,clear/pm)).replace("about ","")+' of the time. The rest depends on what follows.</p>':'')+'</div>';
-  }
-  if(big.length||mid.length){
-    h+='<h2>Then you need these</h2><div class="pvc"><p class="pvp">Share of your winning paths where it goes your way. Higher means the more it matters.</p>'+big.concat(mid).map(r=>'<div class="pvrow"><div><b>'+nm2(r)+'</b> <span class="mu">vs '+esc(r.o)+'</span>'+who(r)+'</div><div class="pvd">'+Math.round(r.share*100)+'%'+bar(r.share)+'</div></div>').join("")+'</div>'}
+    const cond=(R.cWin>0?clear:tieOK)/pm;
+    h+='<h2>You have to win</h2><div class="pvc"><p class="pvp">'+(R.cWin>0?'Miss any one of these and someone ends up ahead or tied.':'Miss any one of these and even a tie for 1st is gone.')+'</p>'+must.map((r,n)=>'<div class="pvrow"><b class="pvnum">'+(n+1)+'</b><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+' · '+fmtD(r.d)+'</span>'+(r.pushOK?'<small>A push is OK too</small>':'')+who(r)+'</div></div>').join("")+
+      (pm>0&&cond>0?'<p class="pvs2">Get '+(must.length===1?'it':'all '+must.length)+' and you\u2019re still only about '+(cond>=.15?Math.round(cond*100)+'%':'1 in '+Math.round(1/cond))+' to '+(R.cWin>0?'finish clear 1st':'finish tied for 1st and win the tiebreak')+'. The rest depends on what\u2019s below.</p>':'')+'</div>'}
+  if(big2.length)h+='<h2>Then you need these</h2><div class="pvc"><p class="pvp">The bar is how many of your winning paths have it going your way.</p>'+big2.map(r=>'<div class="pvrow"><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+'</span>'+who(r)+'</div><div class="pvd">'+Math.round(r.share*100)+'%'+meter(r.share)+'</div></div>').join("")+'</div>';
   // ---- bracket
-  const bsum=(f)=>{let a=0,w=0;PP.BS.forEach((s,b)=>{if(f(s)){a+=s.w*R.bS[b];w+=s.w}});return[a,w]};
-  const tot=bsum(()=>true)[0]||1;
-  const alive=b=>R.bcW[b]+R.bcT[b]>0;
+  const bsum=f=>{let a=0;PP.BS.forEach((s,b)=>{if(f(s))a+=s.w*R.bS[b]});return a};
+  const tot=bsum(()=>true)||1,isLive=b=>R.bcW[b]+R.bcT[b]>0;
   const chTeams=[...new Set(PP.BS.map(s=>s.ch))];
-  const ch=chTeams.map(t=>({t,s:bsum(s=>s.ch===t)[0]/tot,dead:!PP.BS.some((s,b)=>s.ch===t&&alive(b))})).sort((a,b)=>b.s-a.s);
+  const ch=chTeams.map(t=>({t,s:bsum(s=>s.ch===t)/tot,dead:!PP.BS.some((s,b)=>s.ch===t&&isLive(b))})).sort((a,b)=>b.s-a.s);
   const deadCh=ch.filter(x=>x.dead),liveCh=ch.filter(x=>!x.dead&&x.s>=.01);
-  let bh="";
-  PP.qf.forEach((q,s)=>{if(q.cand.length<2)return;const a=q.cand.map(t=>({t,s:bsum(x=>x.q[s]===t)[0]/tot,pick:P.players[ME][2][P.keys.indexOf(SLOTS[s][0])]===t}));
-    const best=a.slice().sort((x,y)=>y.s-x.s)[0];
-    bh+='<div class="pvrow"><div><b>'+a.map(x=>esc(x.t)).join(" vs ")+'</b>'+(best.s>=.58?'<small>Root for '+esc(best.t)+(best.pick?' (your pick)':'')+'</small>':'<small>Either way</small>')+'</div><div class="pvd">'+(best.s>=.58?Math.round(best.s*100)+'%'+bar(best.s):'')+'</div></div>'});
-  if(deadCh.length||liveCh.length||bh){
+  const qfRows=[];
+  PP.qf.forEach((q,s)=>{if(q.cand.length<2)return;const a=q.cand.map(t=>({t,s:bsum(x=>x.q[s]===t)/tot}));const best=a.slice().sort((x,y)=>y.s-x.s)[0],oth=a.find(x=>x!==best);
+    qfRows.push({best,oth,strong:best.s>=.58})});
+  if(deadCh.length||liveCh.length||qfRows.length){
     h+='<h2>Bracket</h2><div class="pvc">';
-    if(deadCh.length)h+='<p class="pvp bad">'+deadCh.map(x=>esc(x.t)).join(" or ")+' winning the title ends it. Anyone who picked '+(deadCh.length>1?'them':'it')+' gains too much on you.</p>';
-    if(bh)h+='<p class="pvp">Quarter-finals: who to pull for</p>'+bh;
-    if(liveCh.length)h+='<p class="pvp" style="margin-top:12px">Best champions for you</p>'+liveCh.slice(0,4).map(x=>'<div class="pvrow"><div><b>'+esc(x.t)+'</b>'+(P.players[ME][4]===x.t?'<small>your pick</small>':'')+'</div><div class="pvd">'+Math.round(x.s*100)+'%'+bar(x.s)+'</div></div>').join("");
+    if(deadCh.length)h+='<div class="pvrow"><span class="pvx">'+pvIc("x","c-r")+'</span><div class="pvm"><b>'+deadCh.map(x=>esc(x.t)).join(" or ")+' wins the title</b><small>That ends it. Everyone who picked '+(deadCh.length>1?'them':'it')+' gains too much on you.</small></div></div>';
+    qfRows.forEach(r=>{h+='<div class="pvrow"><span class="pvx">'+(r.strong?pvIc("check","c-g"):'<i class="pvdash"></i>')+'</span><div class="pvm"><b>'+(r.strong?esc(r.best.t)+' over '+esc(r.oth.t):esc(r.best.t)+' vs '+esc(r.oth.t))+'</b><small>'+(r.strong?'Quarter-final · '+Math.round(r.best.s*100)+'% of your paths':'Quarter-final · either way')+'</small></div></div>'});
+    if(liveCh.length)h+='<p class="pvs2" style="margin-top:10px">Best champions for you</p>'+liveCh.slice(0,4).map(x=>'<div class="pvrow"><div class="pvm"><b>'+esc(x.t)+'</b>'+(P.players[ME][4]===x.t?'<small>your pick</small>':'')+'</div><div class="pvd">'+Math.round(x.s*100)+'%'+meter(x.s)+'</div></div>').join("");
     h+='</div>'}
-  if(low.length)h+='<h2>Barely matters</h2><div class="pvc"><p class="pvp">'+low.map(r=>esc(r.t)).join(", ")+'. Whichever way these go, your chances barely move.</p></div>';
+  if(low.length)h+='<h2>Barely matters</h2><div class="pvc"><div class="pvpills">'+low.map(r=>'<span>'+esc(r.t)+'</span>').join("")+'</div></div>';
   // ---- rivals
-  if(keyR.length){
-    h+='<h2>Who you are chasing</h2>';
-    keyR.slice(0,6).forEach(k=>{
-      const gap=S[k].tot-S[ME].tot,sp=rows.filter(r=>+P.players[k][1][r.i]!==+P.players[ME][1][r.i]);
-      const a=PP.pb[ME],c=PP.pb[k];const diff=[];SLOTS.forEach((s,q)=>{if(a.qp[q]!==c.qp[q])diff.push(c.qp[q])});
-      const bd=[];let mx=-99,mn=99;PP.BS.forEach((s,b)=>{const d=I.B[b*N+ME]-I.B[b*N+k];if(d>mx)mx=d;if(d<mn)mn=d});
-      const sameB=mx===0&&mn===0;
-      h+='<div class="pvc"><div class="pvt"><b class="pvnm">'+esc(nm(k))+'</b><span class="pvn2 '+(gap>0?'c-r':gap<0?'c-g':'c-y')+'">'+(gap>0?gap+' ahead':gap<0?(-gap)+' behind':'tied')+'</span></div>'+
-        '<p class="pvp">'+(gap>0?'You have to outscore them by more than '+gap+' from here.':gap<0?'They pass you if they outscore you by more than '+(-gap)+'.':'Whoever outscores the other from here wins.')+'</p>'+
-        '<p class="pvs2"><b>Games:</b> '+(sp.length?'you split on '+sp.length+' ('+sp.map(r=>esc(SH[r.t]||r.t)).join(", ")+'). Each one you win is +2 on them, each you lose is −2.':'you picked the same side in every game left, so nothing can change here.')+'</p>'+
-        '<p class="pvs2"><b>Bracket:</b> '+(sameB?'identical results for you both, so it can\u2019t move the gap.':'you can gain up to '+Math.max(mx,0)+' on them and they can gain up to '+Math.max(-mn,0)+' on you.')+'</p>'+
-        '<p class="pvs2"><b>Tiebreak:</b> '+pvTb(ME,k)+'.</p></div>'});
+  if(keyR.length&&alive){
+    h+='<h2>Who you\u2019re chasing</h2>';
+    keyR.slice(0,5).forEach(k=>{
+      const gap=S[k].tot-S[ME].tot,spl=rows.filter(r=>+P.players[k][1][r.i]!==+P.players[ME][1][r.i]);
+      let mx=-99,mn=99;PP.BS.forEach((s,b)=>{const d=I.B[b*N+ME]-I.B[b*N+k];if(d>mx)mx=d;if(d<mn)mn=d});
+      const sameB=mx===0&&mn===0,cc=gap>0?"r":gap<0?"g":"y";
+      h+='<div class="pvc pvrv"><div class="pvt"><b>'+esc(nm(k))+'</b><span class="pvn2 c-'+cc+'">'+(gap>0?gap+' ahead':gap<0?(-gap)+' behind':'tied')+'</span></div>'+
+        '<p class="pvp">'+(gap>0?'Gain '+gap+' on them to tie, more than '+gap+' to pass.':gap<0?'They pass you if they gain more than '+(-gap)+' on you.':'Whoever gains on the other first wins.')+'</p>'+
+        '<div class="pvl">'+pvIc("split")+'<span>'+(spl.length?'<b>'+spl.length+' game'+(spl.length>1?'s':'')+' split</b> ('+spl.map(r=>esc(SH[r.t]||r.t)).join(", ")+'). Win one: +2 on them. Lose one: −2.':'Same side in every game left. Nothing can change.')+'</span></div>'+
+        '<div class="pvl">'+pvIc("bracket")+'<span>'+(sameB?'<b>Same bracket</b> as you, so it can\u2019t move the gap.':'<b>Bracket:</b> you can gain up to '+Math.max(mx,0)+', they can gain up to '+Math.max(-mn,0)+'.')+'</span></div>'+
+        '<div class="pvl">'+pvIc("scale")+'<span><b>Tiebreak:</b> '+pvTb(ME,k)+'</span></div></div>'});
   }
-  h+='<p class="note">Odds assume every game is a coin flip (a push on whole-number spreads is about 5%) and a title game total near 58 points. Real odds differ, but who has to win what does not. Tiebreak is assumed to be closest to the title game total. Updates itself as games finish.</p>';
+  h+='<p class="note">Odds assume every game is a coin flip (about a 5% push on whole-number spreads) and a title game total near 58 points. Real odds differ, but who has to win what does not. Tiebreak is closest to the title game\u2019s total points. This updates itself as games finish.</p>';
   v.innerHTML=h;
 }
 // PV-UI-END
