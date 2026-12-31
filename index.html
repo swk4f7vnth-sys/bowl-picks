@@ -39,6 +39,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .g{display:flex;align-items:center;gap:12px;margin:0 12px 10px;background:linear-gradient(135deg,#17171e,#111116);border-radius:16px;padding:13px 14px;border:1px solid #1f1f27;border-left:5px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .g.win,.g.push,.g.live{border-width:2px 2px 2px 6px}
 .g.win{box-shadow:0 0 12px rgba(48,209,88,.25);background:linear-gradient(135deg,rgba(48,209,88,.12),#111116)}.g.lose{border-color:#1f1f27;opacity:.8}.g.push{background:linear-gradient(135deg,rgba(255,214,10,.1),#111116)}.g.live{background:linear-gradient(135deg,rgba(10,132,255,.16),#111116);box-shadow:0 0 18px rgba(10,132,255,.2)}
+.g.out .n{text-decoration:line-through;text-decoration-color:#777;color:#8a8a96}
 .g.win{border-color:var(--g)}.g.push{border-color:var(--y)}.g.live{border-color:var(--b)}
 .pk{flex:1;min-width:0}
 .pk .t{font-size:18px;font-weight:700;display:flex;align-items:baseline;gap:6px}
@@ -276,7 +277,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v26";
+const VER="v27";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -300,6 +301,17 @@ function score(pi){
   GR.forEach((_,i)=>{const r=pr(i,+p[1][i]);if(r.st==="post"){tot+=PTS[r.res];if(r.res==="win")w++;else if(r.res==="lose")l++;else pu++}else{pend++;left+=2}});
   const B=bracket(p);tot+=B.pts;left+=B.left;
   return{tot,w,l,pu,pend,left,max:tot+left,B};
+}
+const RDN={QF:"Quarterfinal",SF:"Semifinal",Title:"Title game"};
+function brInfo(m,j){
+  const e=m.e,pick=m.pick,inG=m.rows.some(t=>t&&t.split("/").includes(pick)),inE=!!(e&&teams(e).includes(pick));
+  const st=e&&e.s!=="pre"?(e.s==="post"?"post":"in"):"pre";
+  const out=m.ok===false&&!(st==="post"&&inE);
+  let res="",a=null,b=null;
+  if(st!=="pre"&&inE){a=side(e,pick);b=other(e,pick);res=st==="post"?(m.ok?"win":"lose"):(a[1]>b[1]?"win":a[1]<b[1]?"lose":"push")}
+  else if(out)res="lose";
+  const opp=m.rows.find(t=>t&&t!==pick&&!t.split("/").includes(pick));
+  return{m,j,i:100+j,inG,inE,st,out,res,a,b,opp:opp||"TBD",vs:m.rows.map(t=>t||"TBD").join(" vs ")};
 }
 function render(){
   GR=P.games.map(grade);
@@ -344,15 +356,31 @@ function render(){
     const nA=P.players.filter(q=>q[1][i]==="1").length,n=b?nA:P.players.length-nA;
     const mine=P.players[ME][1][i]==="1",diff=CUR!==ME&&(mine!==!!b);
     return '<div class="g '+cls+(meter?' meterc':'')+(e&&e.id&&r.st!=="pre"?' tap':'')+'"'+(e&&e.id&&r.st!=="pre"?' data-gid="'+e.id+'" data-gi="'+i+'"':'')+meter+'><div class="pk"><div class="t"><span class="n">'+esc(t)+'</span><span class="sp">'+sg(sp)+'</span></div><div class="o">vs '+esc(o)+(po?" · Playoff R1":"")+' · '+n+'/'+P.players.length+' agree'+(diff?' · <span class="c-y">you: '+esc(mine?g[0]:g[2])+'</span>':'')+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===2?"c-g":pts===1?"c-y":"")+'">'+(pts===""?"":pts)+'</div></div>'};
+  const BG=B.gm.map(brInfo),brRows=BG.map(b=>({bk:b,i:b.i,g:[0,0,0,b.m.dk],r:{st:b.st,e:b.m.e}}));
+  const bcard=b=>{
+    const m=b.m,e=m.e,n=S.filter(s=>s.B.gm[b.j].pick===m.pick).length,mine=S[ME].B.gm[b.j].pick,diff=CUR!==ME&&mine!==m.pick;
+    let rt,cls=b.out?"lose out":b.st==="in"?"live":b.st==="post"?b.res:"";
+    if(b.st==="pre")rt='<div class="s">'+(e?fmtT(e.d):'TBD')+'</div>'+(e?'':'<div class="m">time TBD</div>');
+    else if(b.inE){const lv=b.res==="win"?"Winning":b.res==="lose"?"Losing":"Tied",vb=b.res==="win"?"WON":"LOST";
+      rt='<div class="s">'+b.a[1]+'–'+b.b[1]+'</div><div class="m k">'+(b.st==="post"?vb:'<span class="live-dot"></span>'+lv)+'</div><div class="m">'+(b.st==="in"?esc(e.det):"Final")+'</div>'}
+    else rt='<div class="s">'+e.a[1]+'–'+e.h[1]+'</div><div class="m">'+(b.st==="in"?esc(e.det):"Final")+'</div>';
+    const pts=b.out||b.st==="post"?(b.res==="win"?m.pts:0):"";
+    const sub=(b.out?'<span class="c-r">Pick is out</span> · '+esc(b.vs):b.inG?'vs '+esc(b.opp):esc(b.vs))+' · '+RDN[m.rd]+(b.out?'':' · '+n+'/'+P.players.length+' agree')+(diff?' · <span class="c-y">you: '+esc(mine)+'</span>':'');
+    const tap=e&&e.id&&b.st!=="pre";
+    return '<div class="g '+cls+(tap?' tap':'')+'"'+(tap?' data-gid="'+e.id+'" data-gi="'+b.i+'"':'')+'><div class="pk"><div class="t"><span class="n">'+esc(m.pick)+'</span><span class="sp">'+(m.rd==="Title"?"Title":m.rd)+' · '+m.pts+' pts</span></div><div class="o">'+sub+'</div></div><div class="rt">'+rt+'</div><div class="pts '+(pts===0?"c-r":pts>0?"c-g":"")+'">'+pts+'</div></div>'};
+  const bmini=b=>{const e=b.m.e,sc=b.inE?b.a[1]+'–'+b.b[1]:e.a[1]+'–'+e.h[1],pts=b.res==="win"?b.m.pts:0;
+    return '<div class="gf '+b.res+'" data-fx="'+b.i+'"><div class="n">'+esc(b.m.pick)+'<small>'+b.m.rd+'</small></div><div class="sc">'+sc+'</div><div class="pts '+(pts?"c-g":"")+'">'+pts+'</div><span class="ch">›</span></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
   const ord=rows.slice().sort((a,b)=>a.g[3]<b.g[3]?-1:a.g[3]>b.g[3]?1:(a.r.e&&b.r.e?(a.r.e.d<b.r.e.d?-1:a.r.e.d>b.r.e.d?1:0):0)||a.i-b.i);
   const mini=x=>{const {g,i,r}=x,b=+p[1][i],t=b?g[0]:g[2],sp=b?g[1]:-g[1],a=side(r.e,t),bb=other(r.e,t);
     return '<div class="gf '+r.res+'" data-fx="'+i+'"><div class="n">'+esc(t)+'<small>'+sg(sp)+'</small></div><div class="sc">'+a[1]+'–'+bb[1]+'</div><div class="pts '+(r.res==="win"?"c-g":r.res==="push"?"c-y":"")+'">'+PTS[r.res]+'</div><span class="ch">›</span></div>'};
-  const vis=ord.filter(x=>SHOWFIN||x.r.st!=="post");
+  const vis=ord.concat(brRows).sort((a,b)=>a.g[3]<b.g[3]?-1:a.g[3]>b.g[3]?1:(a.r.e&&b.r.e?(a.r.e.d<b.r.e.d?-1:a.r.e.d>b.r.e.d?1:0):0)||a.i-b.i).filter(x=>SHOWFIN||x.r.st!=="post");
   let h1="",lastD="";
-  $("finrow").innerHTML=fin.length?'<span>'+fin.length+' finished game'+(fin.length>1?'s':'')+(SHOWFIN?' shown':' hidden')+'</span><button id="foldall">'+(SHOWFIN?'Fold finished':'Show finished')+'</button>':"";
-  $("finrow").classList.toggle("hide",!fin.length||TAB!==1);
-  vis.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+'</h2>'}h1+=x.r.st!=="post"?card(x):FX.has(x.i)?card(x)+'<button class="fold" data-fx="'+x.i+'">Fold ▲</button>':mini(x)});
+  const nfin=fin.length+BG.filter(b=>b.st==="post").length;
+  $("finrow").innerHTML=nfin?'<span>'+nfin+' finished game'+(nfin>1?'s':'')+(SHOWFIN?' shown':' hidden')+'</span><button id="foldall">'+(SHOWFIN?'Fold finished':'Show finished')+'</button>':"";
+  $("finrow").classList.toggle("hide",!nfin||TAB!==1);
+  vis.forEach(x=>{if(x.g[3]!==lastD){lastD=x.g[3];h1+='<h2>'+fmtD(lastD)+(x.bk&&x.bk.m.tbd&&x.bk.m.rd==="SF"?"–15":"")+'</h2>'}
+    const f=x.bk?bcard:card;h1+=x.r.st!=="post"?f(x.bk||x):FX.has(x.i)?f(x.bk||x)+'<button class="fold" data-fx="'+x.i+'">Fold ▲</button>':x.bk?bmini(x.bk):mini(x)});
   if(!vis.length)h1+='<p class="note">No games left to show.</p>';
   $("v1").innerHTML=h1;
   if($("foldall"))$("foldall").onclick=()=>{SHOWFIN=!SHOWFIN;render()};
@@ -382,8 +410,9 @@ function lostBefore(t){return EV.some(e=>e.s==="post"&&teams(e).includes(t)&&!si
 const SH={"Boise State":"Boise","Texas Tech":"Tex Tech","Tennessee":"Tenn"};
 const SLOTS=[["Wake Forest","Texas","Boise State"],["Georgia","Indiana","BYU"],["Notre Dame","Iowa","Tennessee"],["Utah","Texas Tech","Miami"]];
 const winOf=e=>e&&e.s==="post"?(e.a[2]?e.a[0]:e.h[0]):null;
+const etD=d=>new Date(d).toLocaleDateString("en-CA",{timeZone:"America/New_York"});
 function bracket(p){
-  let pts=0,left=0;
+  let pts=0,left=0;const gm=[];
   const qfEv=EV.filter(x=>x.d>="2026-12-30"&&x.d<"2027-01-03"),sfEv=EV.filter(x=>x.d>="2027-01-14"&&x.d<"2027-01-17");
   const chEv=EV.find(x=>x.d>="2027-01-25"&&x.d<"2027-01-27");
   const real=t=>t&&t!=="TBD";
@@ -408,7 +437,7 @@ function bracket(p){
     const w=winOf(e);let ok=null;
     if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
     if(ok)pts+=2;if(ok===null)left+=2;
-    qfW[slot]=w;
+    qfW[slot]=w;gm.push({rd:"QF",pts:2,e,rows:[opp,key],pick,ok,dk:e?etD(e.d):(k===0?"2026-12-30":"2027-01-01")});
     boxes+=box(CY[slot],[opp,key],e,pick,ok,2,'0')});
   const sfW=[];
   const sfPick=[0,1].map(h=>p[3].find(t=>[p[2][P.keys.indexOf(SLOTS[h*2][0])],p[2][P.keys.indexOf(SLOTS[h*2+1][0])]].includes(t))||p[3][h]);
@@ -418,17 +447,18 @@ function bracket(p){
     const w=winOf(e);let ok=null;
     if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
     if(ok)pts+=3;if(ok===null)left+=3;
-    sfW[h]=w;
+    sfW[h]=w;gm.push({rd:"SF",pts:3,e,rows:[A||null,B||null],pick,ok,dk:e?etD(e.d):"2027-01-14",tbd:!e});
     boxes+=box(SY[h],[A||null,B||null],e,pick,ok,3,'34.5%')});
   {const pick=p[4],w=winOf(chEv&&chEv.s==="post"?chEv:null);let ok=null;
     if(w)ok=w===pick;else if(lostBefore(pick))ok=false;
     if(ok)pts+=6;if(ok===null)left+=6;
+    gm.push({rd:"Title",pts:6,e:chEv,rows:[sfW[0]||null,sfW[1]||null],pick,ok,dk:chEv?etD(chEv.d):"2027-01-25",tbd:!chEv});
     boxes+=box(FY,[sfW[0]||null,sfW[1]||null],chEv,pick,ok,6,'69%')}
   const c=(x1,x2,ys,ym)=>"M"+x1+" "+ys[0]+"H"+(x1+x2)/2+"V"+ys[1]+"M"+x1+" "+ys[1]+"H"+(x1+x2)/2+"M"+(x1+x2)/2+" "+ym+"H"+x2;
   const H=560,paths=c(31,34.5,[CY[0],CY[1]],SY[0])+c(31,34.5,[CY[2],CY[3]],SY[1])+c(65.5,69,[SY[0],SY[1]],FY);
   const hdr='<div class="hdr"><span style="left:0">Quarter-finals<br>2 pts</span><span style="left:34.5%">Semi-finals<br>3 pts</span><span style="left:69%">Title game<br>6 pts</span></div>';
   const html='<div class="bk">'+hdr+'<div class="cv" style="height:'+H+'px"><svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none"><path d="'+paths+'"/></svg>'+boxes+'</div></div><p class="note">Blue = '+esc(p[0])+'\u2019s pick. Green or red once the game is decided.</p>';
-  return{pts,left,html};
+  return{pts,left,html,gm};
 }
 
 // PV-CORE-START  (self-contained: runs in a worker or on the main thread)
@@ -646,12 +676,14 @@ function drawGame(d){
   const live=st.state==="in",last=[...plays].reverse().find(p=>p.end&&p.end.yardsToEndzone!=null&&p.end.team);
   const sit=live&&last?last.end:null,off=sit?T[sit.team.id]:null;
   // pick bar
-  const g=P.games[DG.gi],pb=+P.players[CUR][1][DG.gi],pk=pr(DG.gi,pb),ptm=pb?g[0]:g[2],psp=pb?g[1]:-g[1];
   let pick='';
+  if(DG.gi>=100){const b=brInfo(SS[CUR].B.gm[DG.gi-100],DG.gi-100),m=b.m,cl=b.res==='win'?'c-g':b.res==='lose'?'c-r':'c-y';
+    pick='<div class="pickbar"><span>'+esc(P.players[CUR][0])+': '+esc(m.pick)+' to win</span><span class="'+cl+'">'+(b.out?'Pick is out':b.st==='post'?(b.res==='win'?'WON':'LOST'):b.res==='win'?'Winning':b.res==='lose'?'Losing':'Tied')+' · '+m.pts+' pts</span></div>'}
+  else{const g=P.games[DG.gi],pb=+P.players[CUR][1][DG.gi],pk=pr(DG.gi,pb),ptm=pb?g[0]:g[2],psp=pb?g[1]:-g[1];
   {const live2=pk.st==="in",cl=pk.res==="win"?"c-g":pk.res==="lose"?"c-r":"c-y";
     pick='<div class="pickbar"><span>'+esc(P.players[CUR][0])+': '+esc(ptm)+' '+sg(psp)+'</span><span class="'+cl+'">'+(live2?(pk.res==="win"?"Covering":pk.res==="lose"?"Not covering":"Push"):(pk.res==="win"?"COVERED":pk.res==="lose"?"MISSED":"PUSH"))+' · '+(pk.m>0?"+":"")+pk.m+'</span></div>';
     const A=P.players.filter(q=>q[1][DG.gi]==="1").map(q=>q[0]),Bn=P.players.filter(q=>q[1][DG.gi]==="0").map(q=>q[0]);
-    pick+='<div class="pp"><b>'+esc(g[0])+' '+sg(g[1])+' ('+A.length+')</b>'+esc(A.join(", ")||"nobody")+'<b>'+esc(g[2])+' '+sg(-g[1])+' ('+Bn.length+')</b>'+esc(Bn.join(", ")||"nobody")+'</div>'}
+    pick+='<div class="pp"><b>'+esc(g[0])+' '+sg(g[1])+' ('+A.length+')</b>'+esc(A.join(", ")||"nobody")+'<b>'+esc(g[2])+' '+sg(-g[1])+' ('+Bn.length+')</b>'+esc(Bn.join(", ")||"nobody")+'</div>'}}
   // field
   const X=y=>y; // field coords: 0..120 wide, endzones 10 each
   let f='<svg viewBox="0 0 120 56" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="56" fill="#0c2e1a"/>';
