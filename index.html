@@ -277,7 +277,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v27";
+const VER="v28";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -367,7 +367,11 @@ function render(){
     const pts=b.out||b.st==="post"?(b.res==="win"?m.pts:0):"";
     const sub=(b.out?'<span class="c-r">Pick is out</span> · '+esc(b.vs):b.inG?'vs '+esc(b.opp):esc(b.vs))+' · '+RDN[m.rd]+(b.out?'':' · '+n+'/'+P.players.length+' agree')+(diff?' · <span class="c-y">you: '+esc(mine)+'</span>':'');
     const tap=e&&e.id&&b.st!=="pre";
-    return '<div class="g '+cls+(tap?' tap':'')+'"'+(tap?' data-gid="'+e.id+'" data-gi="'+b.i+'"':'')+'><div class="pk"><div class="t"><span class="n">'+esc(m.pick)+'</span><span class="sp">'+(m.rd==="Title"?"Title":m.rd)+' · '+m.pts+' pts</span></div><div class="o">'+sub+'</div></div><div class="rt">'+rt+'</div><div class="pts '+(pts===0?"c-r":pts>0?"c-g":"")+'">'+pts+'</div></div>'};
+    let cp="",meter="";
+    if(b.st==="in"&&b.inE){const prb=coverProb(e,b.a[1]-b.b[1],0),pc=Math.max(1,Math.min(99,Math.round(prb*100))),hue=Math.round(prb*120);
+      cp='<div class="big" style="color:hsl('+hue+' 90% 58%)">'+pc+'<small>%</small><div class="cl">to win</div></div>';
+      const st=LAST[b.i]===undefined?{p:0,h:hue}:LAST[b.i];PEND.push([b.i,pc,hue]);meter=' data-i="'+b.i+'" style="--cc:hsl('+st.h+' 85% 45%);--p:'+st.p+'%"'}
+    return '<div class="g '+cls+(meter?' meterc':'')+(tap?' tap':'')+'"'+(tap?' data-gid="'+e.id+'" data-gi="'+b.i+'"':'')+meter+'><div class="pk"><div class="t"><span class="n">'+esc(m.pick)+'</span><span class="sp">'+(m.rd==="Title"?"Title":m.rd)+' · '+m.pts+' pts</span></div><div class="o">'+sub+'</div></div><div class="rt">'+rt+'</div>'+cp+'<div class="pts '+(pts===0?"c-r":pts>0?"c-g":"")+'">'+pts+'</div></div>'};
   const bmini=b=>{const e=b.m.e,sc=b.inE?b.a[1]+'–'+b.b[1]:e.a[1]+'–'+e.h[1],pts=b.res==="win"?b.m.pts:0;
     return '<div class="gf '+b.res+'" data-fx="'+b.i+'"><div class="n">'+esc(b.m.pick)+'<small>'+b.m.rd+'</small></div><div class="sc">'+sc+'</div><div class="pts '+(pts?"c-g":"")+'">'+pts+'</div><span class="ch">›</span></div>'};
   const sec=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>card(x)).join(""):"";
