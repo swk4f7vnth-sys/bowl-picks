@@ -277,7 +277,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v28";
+const VER="v29";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -397,8 +397,25 @@ function render(){
     let hd=st==="pre"?(e?fmtT(e.d):fmtD(g[3])):(e?esc(e.a[0])+' '+e.a[1]+' – '+esc(e.h[0])+' '+e.h[1]+' · '+(st==="in"?'<span class="live-dot"></span>'+esc(e.det):'Final'):"");
     const tap=e&&e.id&&st!=="pre";
     return '<div class="gm'+(OPEN.has(i)?' open':'')+'"><div class="hd" data-gx="'+i+'"><div class="l1"><span>'+esc(S2[0].t)+' <span class="sp3">'+(S2[0].sp<0?S2[0].sp:'PK')+'</span> vs '+esc(S2[1].t)+'</span><i>›</i></div><div class="l2"><span>'+hd+'</span><span>'+(g[4]?'Playoff R1':'')+'</span></div><div class="sp2">'+bar+'</div></div><div class="bd">'+body+(tap?'<div class="dl tap" data-gid="'+e.id+'" data-gi="'+i+'">Game details ›</div>':'')+'</div></div>'};
-  const grows=P.games.map((g,i)=>({g,i,r0:GR[i]}));
-  const gs=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(gcard).join(""):"";
+  const bgcard=b=>{const m=b.m,e=m.e,st=b.st;
+    const who=pi=>{const bi=brInfo(S[pi].B.gm[b.j],b.j);return{pi,out:bi.out,pick:S[pi].B.gm[b.j].pick}};
+    const all=order.map(who),gr=[];
+    m.rows.forEach(t=>{if(t&&!t.includes("/"))gr.push({t,ps:all.filter(x=>!x.out&&x.pick===t)})});
+    const rest={};all.filter(x=>!x.out&&!m.rows.some(t=>t===x.pick)).forEach(x=>(rest[x.pick]=rest[x.pick]||[]).push(x));
+    Object.keys(rest).sort((a,c)=>rest[c].length-rest[a].length).forEach(t=>gr.push({t,ps:rest[t]}));
+    const outs=all.filter(x=>x.out);
+    const cl=t=>{if(st==="pre"||!e||!teams(e).includes(t))return "";const a=side(e,t),o=other(e,t);return a[1]>o[1]?"w":a[1]<o[1]?"l":""};
+    const mb=S[ME].B.gm[b.j].pick;
+    const bar=gr.concat(outs.length?[{t:"Out "+outs.length,ps:outs,o:1}]:[]).filter(g=>g.ps.length).map(g=>'<span class="'+(g.o?"l":cl(g.t))+(g.t===mb?' mine':'')+'" style="flex:'+g.ps.length+'">'+esc(g.t)+(g.o?'':' ('+g.ps.length+')')+'</span>').join("");
+    const row=x=>'<div class="pr'+(x.pi===ME?' me':'')+'"><span class="rk">#'+RK[x.pi]+'</span><span style="flex:1">'+esc(P.players[x.pi][0])+'</span><span>'+S[x.pi].tot+' pts</span></div>';
+    const body=gr.map(g=>'<div class="sh '+cl(g.t)+'"><span>'+esc(g.t)+'</span><span>('+g.ps.length+')</span></div>'+(g.ps.map(row).join("")||'<div class="pr"><span class="rk"></span><span>nobody</span></div>')).join("")+(outs.length?'<div class="sh l"><span>Pick is out</span><span>('+outs.length+')</span></div>'+outs.map(x=>'<div class="pr'+(x.pi===ME?' me':'')+'"><span class="rk">#'+RK[x.pi]+'</span><span style="flex:1">'+esc(P.players[x.pi][0])+' <small style="color:var(--mu)">picked '+esc(x.pick)+'</small></span><span>'+S[x.pi].tot+' pts</span></div>').join(""):"");
+    let hd=st==="pre"?(e?fmtT(e.d):fmtD(m.dk)+' · time TBD'):esc(e.a[0])+' '+e.a[1]+' – '+esc(e.h[0])+' '+e.h[1]+' · '+(st==="in"?'<span class="live-dot"></span>'+esc(e.det):'Final');
+    const tap=e&&e.id&&st!=="pre";
+    return '<div class="gm'+(OPEN.has(b.i)?' open':'')+'"><div class="hd" data-gx="'+b.i+'"><div class="l1"><span>'+esc(b.vs)+'</span><i>›</i></div><div class="l2"><span>'+hd+'</span><span>'+RDN[m.rd]+' · '+m.pts+' pts</span></div><div class="sp2">'+bar+'</div></div><div class="bd">'+body+(tap?'<div class="dl tap" data-gid="'+e.id+'" data-gi="'+b.i+'">Game details ›</div>':'')+'</div></div>'};
+  const grows=P.games.map((g,i)=>({g,i,r0:GR[i],dk:g[3],ed:GR[i].e?GR[i].e.d:""})).concat(BG.map(b=>({bk:b,r0:{st:b.st},dk:b.m.dk,ed:b.m.e?b.m.e.d:""})));
+  const cmp=(a,c)=>a.dk<c.dk?-1:a.dk>c.dk?1:a.ed<c.ed?-1:a.ed>c.ed?1:0;
+  grows.sort(cmp);
+  const gs=(h,a)=>a.length?'<h2>'+h+'</h2>'+a.map(x=>x.bk?bgcard(x.bk):gcard(x)).join(""):"";
   $("v3").innerHTML=gs("Live now",grows.filter(x=>x.r0.st==="in"))+gs("Upcoming",grows.filter(x=>x.r0.st==="pre"))+gs("Final",grows.filter(x=>x.r0.st==="post").reverse())+'<p class="note">Tap a game to see who picked each side, in leaderboard order. Your team is in blue.</p>';
   const anim=PEND;PEND=[];
   document.documentElement.style.setProperty("--hh",(document.querySelector(".top").offsetHeight+8)+"px");
