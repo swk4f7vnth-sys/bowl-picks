@@ -198,6 +198,20 @@ h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .pvr u{display:block;width:30px;height:30px}
 .pvr .st u{border-radius:50%;background:#fff;border:3px solid var(--b);box-shadow:0 0 14px 3px var(--b);transform:scale(.7)}
 .pvr .fl u{border-radius:6px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px;border:1px solid #444}
+.pvsts{display:flex;gap:8px;margin-top:14px}
+.pvst{flex:1;background:rgba(0,0,0,.35);border:1.5px solid #2a2a33;border-radius:14px;padding:9px 4px 8px;color:var(--tx);font:inherit;text-align:center}
+.pvst.on{border-color:var(--pc);box-shadow:0 0 12px color-mix(in srgb,var(--pc) 35%,transparent)}
+.pvst small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0 0 3px}
+.pvst b{font-size:22px;font-weight:800;letter-spacing:-.5px}.pvst.z b{color:#666}
+.pvbigw{text-align:right}.pvbigw small{margin:4px 0 0;text-align:right}
+.pvpod{padding:10px 14px 8px}.pvpt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);padding:4px 0 6px}
+.pvpr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pvpr .pvrk{width:22px;color:var(--mu);font-weight:800}.pvpr .pvnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvpr b{font-variant-numeric:tabular-nums}
+.pvpr.me{color:var(--b);font-weight:800}
+.pvpr.line{border-bottom:2px dashed var(--y);padding-bottom:10px;margin-bottom:2px}
+.pvtabs{display:flex;gap:6px;margin:4px 12px 2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:0}
+.pvtabs button{flex:1;border:0;border-radius:10px;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:700;padding:9px 0}
+.pvtabs button.on{background:var(--tx);color:#000}
 </style>
 </head>
 <body>
@@ -277,7 +291,7 @@ function coverProb(e,m,sp){
   const sd=16*Math.sqrt(1-f);
   return Phi((m+f*sp)/sd);
 }
-const VER="v29";
+const VER="v30";
 async function chk(){try{const j=await (await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json();
   if(j.v&&j.v!==VER&&location.search.indexOf("v="+j.v)<0)location.replace(location.pathname+"?v="+j.v)}catch(e){}}
 chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
@@ -484,52 +498,80 @@ function bracket(p){
 
 // PV-CORE-START  (self-contained: runs in a worker or on the main thread)
 function pvRun(I){
-  const N=I.N,ME=I.me,G=I.games,PG=G.length,B=I.B,nB=I.nB,wb=I.wb,tb=I.tb,TG=I.tgrid,TW=I.tw;
+  const N=I.N,ME=I.me,G=I.games,PG=G.length,B=I.B,nB=I.nB,wb=I.wb,tb=I.tb,TG=I.tgrid,TW=I.tw,NT=TG.length;
   const pts=(b,o)=>o===2?1:(b===o?2:0);
   const outs=G.map(g=>g.push?[1,0,2]:[1,0]);
   const pr=G.map(g=>g.push?[.475,.475,.05]:[.5,.5]);
   const dp=G.map((g,j)=>outs[j].map(o=>{const a=new Int8Array(N);for(let k=0;k<N;k++)a[k]=pts(g.pick[k],o);return a}));
-  // rival order: highest current score first (cheap early exits)
   const riv=[];for(let k=0;k<N;k++)if(k!==ME)riv.push(k);riv.sort((a,b)=>I.base[b]-I.base[a]);
   const R=riv.length;
-  // tiebreak masks: bit i set when ME beats rival r if the title-game total is TG[i]
   const mask=new Int32Array(N),eq=new Uint8Array(N);
-  for(let k=0;k<N;k++){let m=0;for(let i=0;i<TG.length;i++){if(Math.abs(tb[ME]-TG[i])<Math.abs(tb[k]-TG[i]))m|=(1<<i)}mask[k]=m;eq[k]=tb[k]===tb[ME]?1:0}
+  for(let k=0;k<N;k++){let m=0;for(let i=0;i<NT;i++){if(Math.abs(tb[ME]-TG[i])<Math.abs(tb[k]-TG[i]))m|=(1<<i)}mask[k]=m;eq[k]=tb[k]===tb[ME]?1:0}
   const lut=[0,1,2,3].map(by=>{const t=new Float64Array(256);for(let v=0;v<256;v++){let s=0;for(let i=0;i<8;i++)if(v&(1<<i))s+=TW[by*8+i];t[v]=s}return t});
   const tbp=m=>lut[0][m&255]+lut[1][(m>>>8)&255]+lut[2][(m>>>16)&255]+lut[3][(m>>>24)&255];
   const idx=new Int32Array(PG),sc=new Int32Array(N);
   for(let k=0;k<N;k++){sc[k]=I.base[k];for(let j=0;j<PG;j++)sc[k]+=dp[j][0][k]}
-  const gW=G.map((g,j)=>new Float64Array(3)),gS=G.map(()=>new Float64Array(3)),gcW=G.map(()=>new Float64Array(3)),gcT=G.map(()=>new Float64Array(3));
+  // targets: 0 = 1st (clear/tie split kept), 1 = exactly 2nd, 2 = exactly 3rd, 3 = top 3
+  const mk=()=>G.map(()=>new Float64Array(3));
+  const gW=mk(),gS=mk(),gcW=mk(),gcT=mk();
+  const gS3=[1,2,3].map(mk),gC3=[1,2,3].map(mk);
   const bS=new Float64Array(nB),bcW=new Float64Array(nB),bcT=new Float64Array(nB);
-  const blkBeat=new Float64Array(N),blkTie=new Float64Array(N),cBlk=new Float64Array(N);
+  const bS3=[1,2,3].map(()=>new Float64Array(nB)),bC3=[1,2,3].map(()=>new Float64Array(nB));
+  const blkBeat=new Float64Array(N),blkTie=new Float64Array(N);
   let wWin=0,wTie=0,wTieOK=0,cWin=0,cTie=0,total=0,nScen=0;
-  const pa=new Float64Array(PG);
+  const rk=[0,0,0],rkc=[0,0,0];
+  const tied=new Int32Array(R),pv=new Float64Array(4),sa=new Float64Array(4),ca=new Float64Array(4);
   while(true){
     let wa=1;for(let j=0;j<PG;j++)wa*=pr[j][idx[j]];
-    let swin=0,stie=0,stieOK=0,cw=0,ct=0;
+    let swin=0,stie=0,stieOK=0,cw=0,ct=0;sa.fill(0);ca.fill(0);
     const me0=sc[ME];
     for(let b=0;b<nB;b++){
-      const bo=b*N,me=me0+B[bo+ME];let beat=0,tied=0,tm=-1,lone=-1,nb=0;
+      const bo=b*N,me=me0+B[bo+ME];let beat=0,nt=0,tm=-1,lone=-1,nb=0,anyEq=false;
       for(let q=0;q<R;q++){const r=riv[q],v=sc[r]+B[bo+r];
-        if(v>me){beat++;nb++;lone=r;if(nb>1)break}
-        else if(v===me){tied++;nb++;lone=r;tm=tm===-1?mask[r]:(tm&mask[r])}}
+        if(v>me){beat++;nb++;lone=r;if(beat>2)break}
+        else if(v===me){tied[nt++]=r;nb++;lone=r;tm=tm===-1?mask[r]:(tm&mask[r]);if(eq[r])anyEq=true}}
+      if(beat>2)continue;
+      // ---- 1st place (same as before)
       let succ=0;
       if(nb===0){succ=1;swin+=wb[b];cw++;bS[b]+=wa;bcW[b]++}
-      else if(beat===0){let e=1;for(let q=0;q<R;q++){const r=riv[q];if(eq[r]&&sc[r]+B[bo+r]===me){e=.5;break}}
-        succ=tbp(tm)*e;stie+=wb[b];stieOK+=wb[b]*succ;ct++;bS[b]+=wa*succ;bcT[b]++}
+      else if(beat===0){let e=anyEq?.5:1;succ=tbp(tm)*e;stie+=wb[b];stieOK+=wb[b]*succ;ct++;bS[b]+=wa*succ;bcT[b]++}
       if(nb===1){if(beat)blkBeat[lone]+=wa*wb[b];else blkTie[lone]+=wa*wb[b]}
+      // ---- rank distribution (1st..3rd)
+      pv[1]=pv[2]=pv[3]=0;
+      if(nt===0){if(beat<3)pv[beat+1]=1}
+      else{
+        let ne=0;for(let u=0;u<nt;u++)if(eq[tied[u]])ne++;
+        for(let i=0;i<NT;i++){let ah=0;for(let u=0;u<nt;u++){const r=tied[u];if(!eq[r]&&!((mask[r]>>>i)&1))ah++}
+          const w=TW[i];
+          if(ne===0){const rank=beat+1+ah;if(rank<=3)pv[rank]+=w}
+          else{let c=1;for(let k=0;k<=ne;k++){const rank=beat+1+ah+k;if(rank<=3)pv[rank]+=w*c/(1<<ne);c=c*(ne-k)/(k+1)}}}
+      }
+      const p3=pv[1]+pv[2]+pv[3];
+      if(p3>0){
+        const wbb=wb[b];
+        // exact 2nd (t=1), exact 3rd (t=2), top 3 (t=3)
+        const v1=pv[2],v2=pv[3],v3=p3;
+        sa[1]+=wbb*v1;sa[2]+=wbb*v2;sa[3]+=wbb*v3;
+        if(v1>0){ca[1]++;bS3[0][b]+=wa*v1;bC3[0][b]++}
+        if(v2>0){ca[2]++;bS3[1][b]+=wa*v2;bC3[1][b]++}
+        ca[3]++;bS3[2][b]+=wa*v3;bC3[2][b]++;
+        rk[0]+=wa*wbb*pv[1];rk[1]+=wa*wbb*pv[2];rk[2]+=wa*wbb*pv[3];
+        if(pv[1]>0)rkc[0]++;if(pv[2]>0)rkc[1]++;if(pv[3]>0)rkc[2]++;
+      }
     }
     const succA=swin+stieOK;
     wWin+=wa*swin;wTie+=wa*stie;wTieOK+=wa*stieOK;cWin+=cw;cTie+=ct;total+=wa;nScen++;
-    for(let j=0;j<PG;j++){const o=outs[j][idx[j]];gS[j][o]+=wa*succA;gW[j][o]+=wa*swin;gcW[j][o]+=cw;gcT[j][o]+=ct}
-    // odometer
+    for(let j=0;j<PG;j++){const o=outs[j][idx[j]];gS[j][o]+=wa*succA;gW[j][o]+=wa*swin;gcW[j][o]+=cw;gcT[j][o]+=ct;
+      for(let t=0;t<3;t++){gS3[t][j][o]+=wa*sa[t+1];gC3[t][j][o]+=ca[t+1]}}
     let j=0;
     while(j<PG){const old=idx[j];idx[j]++;const len=outs[j].length;
       if(idx[j]===len){idx[j]=0;const d0=dp[j][old],d1=dp[j][0];for(let k=0;k<N;k++)sc[k]+=d1[k]-d0[k];j++}
       else{const d0=dp[j][old],d1=dp[j][idx[j]];for(let k=0;k<N;k++)sc[k]+=d1[k]-d0[k];break}}
     if(j===PG)break;
   }
-  return{outs,wWin,wTie,wTieOK,cWin,cTie,total,nScen,gS:gS.map(a=>[...a]),gW:gW.map(a=>[...a]),gcW:gcW.map(a=>[...a]),gcT:gcT.map(a=>[...a]),bS:[...bS],bcW:[...bcW],bcT:[...bcT],blkBeat:[...blkBeat],blkTie:[...blkTie]};
+  const A=a=>a.map(x=>[...x]);
+  return{outs,wWin,wTie,wTieOK,cWin,cTie,total,nScen,gS:A(gS),gW:A(gW),gcW:A(gcW),gcT:A(gcT),bS:[...bS],bcW:[...bcW],bcT:[...bcT],blkBeat:[...blkBeat],blkTie:[...blkTie],
+    rk,rkc,gS3:gS3.map(A),gC3:gC3.map(A),bS3:bS3.map(x=>[...x]),bC3:bC3.map(x=>[...x])};
 }
 // PV-CORE-END
 
@@ -560,7 +602,7 @@ function pvPrep(ME){
     return{qp,sf:[0,1].map(h=>p[3].find(t=>[qp[h*2],qp[h*2+1]].includes(t))||p[3][h]),ch:p[4]}});
   const nB=BS.length,Bm=new Int16Array(nB*N);
   BS.forEach((s,j)=>pb.forEach((p,k)=>{let t=0;for(let i=0;i<4;i++)if(p.qp[i]===s.q[i])t+=2;for(let h=0;h<2;h++)if(p.sf[h]===s.s[h])t+=3;if(p.ch===s.ch)t+=6;Bm[j*N+k]=t}));
-  const tgrid=[],tw=[];let ts=0;for(let i=0;i<32;i++){const T=34+2*i;tgrid.push(T);const z=(T-58)/14,w=Math.exp(-z*z/2);tw.push(w);ts+=w}
+  const tgrid=[],tw=[];let ts=0;for(let i=0;i<32;i++){const T=34.25+2*i;tgrid.push(T);const z=(T-58)/14,w=Math.exp(-z*z/2);tw.push(w);ts+=w}
   return{I:{N,me:ME,base,games,B:Bm,nB,wb:BS.map(s=>s.w),tb:P.players.map(p=>p[5]),tgrid,tw:tw.map(w=>w/ts)},BS,gi,pb,qf,fixed:{sf:sfFix,ch:chFix}};
 }
 // PV-PREP-END
@@ -568,15 +610,15 @@ function pvPrep(ME){
 // PV-UI-START
 let PV=null,PVBUSY=null,SS=null;
 const PVC={};
-function pvSig(PP){return[ME,PP.I.base.join(),PP.gi.join(),PP.BS.map(s=>s.q.join("")+s.s.join("")+s.ch).join("|")].join("#")}
+function pvSig(PP){return["v2",ME,PP.I.base.join(),PP.gi.join(),PP.BS.map(s=>s.q.join("")+s.s.join("")+s.ch).join("|")].join("#")}
 function pvEnsure(){
   if(!SS)return;
   const PP=pvPrep(ME),sig=pvSig(PP);
   if(PVC[sig]){PV={PP,R:PVC[sig],sig};return}
-  try{const c=JSON.parse(localStorage.getItem("bp_pv"));if(c&&c.sig===sig){PVC[sig]=c.R;PV={PP,R:c.R,sig};return}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem("bp_pv2"));if(c&&c.sig===sig){PVC[sig]=c.R;PV={PP,R:c.R,sig};return}}catch(e){}
   if(PVBUSY===sig)return;
   PVBUSY=sig;
-  const done=R=>{PVC[sig]=R;PVBUSY=null;try{localStorage.setItem("bp_pv",JSON.stringify({sig,R}))}catch(e){}pvEnsure();if(TAB===4)pvRender()};
+  const done=R=>{PVC[sig]=R;PVBUSY=null;try{localStorage.setItem("bp_pv2",JSON.stringify({sig,R}))}catch(e){}pvEnsure();if(TAB===4)pvRender()};
   try{
     const w=new Worker(URL.createObjectURL(new Blob(["onmessage=function(e){postMessage("+pvRun.toString()+"(e.data))}"],{type:"text/javascript"})));
     w.onmessage=e=>{w.terminate();done(e.data)};
@@ -595,54 +637,77 @@ const PVI={
  x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const pvIc=(k,c)=>'<svg class="pvi '+(c||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+PVI[k]+'</svg>';
 function pvTb(me,r){const a=P.players[me][5],b=P.players[r][5];if(a===b)return"Same tiebreak number as you, so a tie stays a tie.";const m=(a+b)/2;return b>a?"You win a tie if the title game has "+(Math.ceil(m)-1)+" points or fewer.":"You win a tie if the title game has "+(Math.floor(m)+1)+" points or more."}
+let PVT="paid";
+const PVN={paid:"a paid spot",first:"1st",second:"2nd",third:"3rd"};
 function pvRender(){
   const v=$("v4");if(!v||!SS)return;
   pvEnsure();
-  const nme=P.players[ME][0];
-  if(!PV){v.innerHTML='<div class="pvh"><small>Path to 1st</small><p class="pvp"><span class="live-dot"></span>Working out every way the rest of the season can go…</p></div>';return}
+  if(!PV){v.innerHTML='<div class="pvh"><small>Path to the money</small><p class="pvp"><span class="live-dot"></span>Working out every way the rest of the season can go…</p></div>';return}
   const {PP,R}=PV,I=PP.I,N=I.N,nm=k=>P.players[k][0],S=SS,total=R.nScen*I.nB;
-  const clear=R.wWin,tie=R.wTie,tieOK=R.wTieOK,any=clear+tieOK;
   const done=!I.games.length&&I.nB===1,myRank=RK[ME];
-  const lead=Object.keys(S).map(Number).filter(k=>k!==ME).sort((a,b)=>S[b].tot-S[a].tot)[0];
-  const gapTxt=S[lead].tot>S[ME].tot?(S[lead].tot-S[ME].tot)+" behind "+nm(lead):S[lead].tot===S[ME].tot?"tied with "+nm(lead):(S[ME].tot-S[lead].tot)+" ahead of "+nm(lead);
-  let tag,col,big="",line;
-  const alive=R.cWin>0||R.cTie>0;
-  if(done){tag=myRank===1?"Winner":"Final";col=myRank===1?"g":"y";line="Everything is decided. You finished #"+myRank+"."}
-  else if(R.cWin===total){tag="Clinched";col="g";big="1st";line="Nothing left can catch you."}
-  else if(!alive){tag="Out of reach";col="r";big="Out";line="Even if every pick left hits, someone finishes ahead."}
-  else{tag=R.cWin===0?"Tie only":any>=.6?"In control":any>=.25?"In the hunt":any>=.05?"Needs help":"Long shot";col=any>=.25?"g":any>=.05?"y":"r";big=pvBig(any);
-    line="You're "+gapTxt+" with "+I.games.length+" game"+(I.games.length===1?"":"s")+" and the bracket left. "+(R.cWin===0?"The best that's left is a tie for 1st, decided by the tiebreak.":any<.05?"1st is still possible, but only if almost everything breaks right.":"1st is still in play.")}
-  const blk=k=>R.blkBeat[k]+R.blkTie[k],tb=R.blkBeat.reduce((a,x,k)=>a+x+R.blkTie[k],0)||1;
-  const keyR=[];for(let k=0;k<N;k++)if(k!==ME&&(S[k].tot>=S[ME].tot||blk(k)/tb>=.03))keyR.push(k);
-  keyR.sort((a,b)=>S[b].tot-S[a].tot||blk(b)-blk(a));
-  const mode=R.cWin>0?R.gcW:R.gcT,prOf=(j,o)=>I.games[j].push?(o===2?.05:.475):.5;
-  const rows=alive&&R.cWin!==total&&!done?I.games.map((g,j)=>{const i=PP.gi[j],gm=P.games[i],my=+P.players[ME][1][i],t=my?gm[0]:gm[2],o=my?gm[2]:gm[0],sp=my?gm[1]:-gm[1];
-    const allowed=R.outs[j].filter(x=>mode[j][x]>0),must=!allowed.includes(1-my),pushOK=allowed.includes(2);
-    const a=R.gS[j][my],b=R.gS[j][1-my],share=a+b>0?a/(a+b):.5;
-    return{j,i,t,o,sp,must,pushOK,share,d:gm[3],allowed,against:keyR.filter(k=>+P.players[k][1][i]!==my)}}):[];
+  const p1=R.rk[0],p2=R.rk[1],p3=R.rk[2],paid=p1+p2+p3;
+  const T=PVT;
+  const tp=T==="first"?p1:T==="second"?p2:T==="third"?p3:paid;
+  const order=Object.keys(S).map(Number).sort((a,b)=>S[b].tot-S[a].tot||a-b);
+  const third=S[order[2]].tot,me=S[ME].tot;
+  const ord=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");
+  // ---- verdict
+  let tag,col,line;
+  const can1=R.cWin>0||R.cTie>0,anyPaid=R.rkc[0]+R.rkc[1]+R.rkc[2]>0;
+  const lockedPaid=R.rkc[0]+R.rkc[1]+R.rkc[2]>0&&paid>.999999;
+  if(done){tag=myRank<=3?"Paid":"Final";col=myRank<=3?"g":"y";line="Everything is decided. You finished "+ord(myRank)+"."}
+  else if(lockedPaid){tag="In the money";col="g"}
+  else if(!anyPaid){tag="Out of the money";col="r"}
+  else{tag=paid>=.6?"Good shape":paid>=.25?"In the hunt":paid>=.05?"Needs help":"Long shot";col=paid>=.25?"g":paid>=.05?"y":"r"}
+  if(!done){
+    const rr=RK[ME];
+    line="You're "+ord(rr)+" with "+me+". "+(rr<=3?(rr===1?"Nobody is ahead of you.":"Paid spots go to the top 3."):"3rd place has "+third+", "+(third-me)+" ahead of you.")+" "+I.games.length+" game"+(I.games.length===1?"":"s")+" and the bracket left."
+  }
+  const stat=(l,p,k)=>'<button class="pvst'+(T===k?' on':'')+(p>0?'':' z')+'" data-pvt="'+k+'"><small>'+l+'</small><b>'+(p>0?pvPct(p).replace("under 1%","<1%"):"0%")+'</b></button>';
+  let h='<div class="pvh k-'+col+'"><div class="pvh1"><div><small>Path to the money</small><span class="pvg">'+tag+'</span></div>'+(!done&&anyPaid&&!lockedPaid?'<div class="pvbigw"><b class="pvbig">'+pvBig(paid)+'</b><small>to get paid</small></div>':'')+'</div>';
+  if(!done)h+='<div class="pvsts">'+stat("1st",p1,"first")+stat("2nd",p2,"second")+stat("3rd",p3,"third")+'</div>';
+  h+='<p class="pvp">'+esc(line)+'</p>';
+  if(!done&&anyPaid)h+='<p class="pvs2">Tap 1st, 2nd or 3rd to see what has to happen for that spot. Odds assume every game is a coin flip; ties go to the closest title game total.</p>';
+  h+='</div>';
+  // podium
+  if(!done){
+    const top=order.slice(0,5);
+    h+='<div class="pvc pvpod"><div class="pvpt">Where the money is now</div>'+top.map((k,n)=>'<div class="pvpr'+(k===ME?' me':'')+(n===2?' line':'')+'"><span class="pvrk">'+(RK[k])+'</span><span class="pvnm">'+esc(nm(k))+'</span><b>'+S[k].tot+'</b></div>').join("")+(RK[ME]>5?'<div class="pvpr me"><span class="pvrk">'+RK[ME]+'</span><span class="pvnm">'+esc(nm(ME))+'</span><b>'+me+'</b></div>':'')+'</div>';
+    h+='<div class="pvtabs">'+[["paid","Paid"],["first","1st"],["second","2nd"],["third","3rd"]].map(([k,l])=>'<button class="'+(T===k?'on':'')+'" data-pvt="'+k+'">'+l+'</button>').join("")+'</div>';
+  }
+  if(done||!anyPaid){v.innerHTML=h+'<p class="note">Odds assume every game is a coin flip.</p>';return}
+  // ---- target definition
+  const ti=T==="second"?0:T==="third"?1:2;
+  let cnt,Sg,bSx,bCx,mustWord;
+  if(T==="first"){cnt=R.cWin>0?R.gcW:R.gcT;Sg=R.gS;bSx=R.bS;bCx=R.bcW.map((x,b)=>x+R.bcT[b]);mustWord=R.cWin>0?"finish clear 1st":"get even a tie for 1st"}
+  else{cnt=R.gC3[ti];Sg=R.gS3[ti];bSx=R.bS3[ti];bCx=R.bC3[ti];mustWord=T==="second"?"finish 2nd":T==="third"?"finish 3rd":"get paid"}
+  const can=tp>0||(T==="first"&&can1);
+  if(!can){v.innerHTML=h+'<div class="pvc"><p class="pvp">There is no way left to finish '+PVN[T]+'.</p></div>';return}
+  const blk=k=>R.blkBeat[k]+R.blkTie[k],tbk=R.blkBeat.reduce((a,x,k)=>a+x+R.blkTie[k],0)||1;
+  const keyR=[];
+  if(T==="first"){for(let k=0;k<N;k++)if(k!==ME&&(S[k].tot>=S[ME].tot||blk(k)/tbk>=.03))keyR.push(k);keyR.sort((a,b)=>S[b].tot-S[a].tot||blk(b)-blk(a))}
+  else{for(let k=0;k<N;k++)if(k!==ME&&Math.abs(S[k].tot-me)<=8&&RK[k]<=6)keyR.push(k);keyR.sort((a,b)=>S[b].tot-S[a].tot)}
+  const prOf=(j,o)=>I.games[j].push?(o===2?.05:.475):.5;
+  const rows=I.games.map((g,j)=>{const i=PP.gi[j],gm=P.games[i],my=+P.players[ME][1][i],t=my?gm[0]:gm[2],o=my?gm[2]:gm[0],sp=my?gm[1]:-gm[1];
+    const allowed=R.outs[j].filter(x=>cnt[j][x]>0),must=!allowed.includes(1-my),pushOK=allowed.includes(2);
+    const a=Sg[j][my],b=Sg[j][1-my],share=a+b>0?a/(a+b):.5;
+    return{j,i,t,o,sp,must,pushOK,share,d:gm[3],allowed,against:keyR.filter(k=>+P.players[k][1][i]!==my)}});
   const must=rows.filter(r=>r.must).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.i-b.i);
   const rest=rows.filter(r=>!r.must);
-  const big2=rest.filter(r=>r.share>=.56).sort((a,b)=>b.share-a.share),low=rest.filter(r=>r.share<.56);
+  const big2=rest.filter(r=>r.share>=.56).sort((a,b)=>b.share-a.share),low=rest.filter(r=>r.share<.56&&r.share>.44),flip=rest.filter(r=>r.share<=.44).sort((a,b)=>a.share-b.share);
   const sp=r=>'<span class="sp">'+sg(r.sp)+'</span>';
   const who=r=>r.against.length?'<small>'+r.against.slice(0,3).map(k=>esc(nm(k))).join(", ")+(r.against.length>3?" +"+(r.against.length-3):"")+' took the other side</small>':'';
   const meter=s=>'<i class="pvb"><i style="width:'+Math.round(s*100)+'%"></i></i>';
   let pm=1;must.forEach(r=>{pm*=r.allowed.reduce((a,o)=>a+prOf(r.j,o),0)});
-  // ---- hero
-  let h='<div class="pvh k-'+col+'"><div class="pvh1"><div><small>Path to 1st</small><span class="pvg">'+tag+'</span></div>'+(big?'<b class="pvbig">'+big+'</b>':'')+'</div>';
-  if(must.length&&must.length<=7)h+='<div class="pvr"><div class="st"><u></u><span>You</span></div>'+must.map((r,n)=>'<div><b>'+(n+1)+'</b><span>'+esc(SH[r.t]||r.t)+'</span></div>').join("")+'<div class="fl"><u></u><span>1st</span></div></div>';
-  h+='<p class="pvp">'+esc(line)+'</p>';
-  if(alive&&R.cWin!==total&&!done)h+='<p class="pvs2">If every game were a coin flip: '+(clear>0?pvPct(clear)+' clear 1st':'no way to finish clear 1st')+(tie>0?', '+pvPct(tieOK)+' by winning a tiebreak':'')+'.</p>';
-  h+='</div>';
-  if(!rows.length&&!(alive&&R.cWin!==total&&!done)){v.innerHTML=h;return}
-  // ---- must win
   if(must.length){
-    const cond=(R.cWin>0?clear:tieOK)/pm;
-    h+='<h2>You have to win</h2><div class="pvc"><p class="pvp">'+(R.cWin>0?'Miss any one of these and someone ends up ahead or tied.':'Miss any one of these and even a tie for 1st is gone.')+'</p>'+must.map((r,n)=>'<div class="pvrow"><b class="pvnum">'+(n+1)+'</b><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+' · '+fmtD(r.d)+'</span>'+(r.pushOK?'<small>A push is OK too</small>':'')+who(r)+'</div></div>').join("")+
-      (pm>0&&cond>0?'<p class="pvs2">Get '+(must.length===1?'it':'all '+must.length)+' and you\u2019re still only about '+(cond>=.15?Math.round(cond*100)+'%':'1 in '+Math.round(1/cond))+' to '+(R.cWin>0?'finish clear 1st':'finish tied for 1st and win the tiebreak')+'. The rest depends on what\u2019s below.</p>':'')+'</div>'}
-  if(big2.length)h+='<h2>Then you need these</h2><div class="pvc"><p class="pvp">The bar is how many of your winning paths have it going your way.</p>'+big2.map(r=>'<div class="pvrow"><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+'</span>'+who(r)+'</div><div class="pvd">'+Math.round(r.share*100)+'%'+meter(r.share)+'</div></div>').join("")+'</div>';
+    const cond=Math.min(1,(T==="first"?(R.cWin>0?R.wWin:R.wTieOK):tp)/pm);
+    h+='<h2>You have to win</h2><div class="pvc">'+(must.length<=7?'<div class="pvr"><div class="st"><u></u><span>You</span></div>'+must.map((r,n)=>'<div><b>'+(n+1)+'</b><span>'+esc(SH[r.t]||r.t)+'</span></div>').join("")+'<div class="fl"><u></u><span>'+({first:"1st",second:"2nd",third:"3rd",paid:"Paid"})[T]+'</span></div></div>':'')+'<p class="pvp">Miss any one of these and you can\u2019t '+mustWord+'.</p>'+must.map((r,n)=>'<div class="pvrow"><b class="pvnum">'+(n+1)+'</b><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+' \u00b7 '+fmtD(r.d)+'</span>'+(r.pushOK?'<small>A push is OK too</small>':'')+who(r)+'</div></div>').join("")+
+      (pm>0&&cond>0?'<p class="pvs2">Win '+(must.length===1?'it':'all '+must.length)+' and you\u2019re still only about '+(cond>=.15?Math.round(cond*100)+'%':'1 in '+Math.round(1/cond))+' to '+mustWord+'. The rest depends on what\u2019s below.</p>':'')+'</div>'}
+  if(big2.length)h+='<h2>Then you need these</h2><div class="pvc"><p class="pvp">The bar is how many of your paths to '+PVN[T]+' have it going your way.</p>'+big2.map(r=>'<div class="pvrow"><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+'</span>'+who(r)+'</div><div class="pvd">'+Math.round(r.share*100)+'%'+meter(r.share)+'</div></div>').join("")+'</div>';
+  if(flip.length)h+='<h2>Root the other way</h2><div class="pvc"><p class="pvp">Your own pick hurts you here. Your chances are better if it loses.</p>'+flip.map(r=>'<div class="pvrow"><div class="pvm"><b>'+esc(r.t)+' '+sp(r)+'</b><span class="mu">vs '+esc(r.o)+'</span></div><div class="pvd">'+Math.round((1-r.share)*100)+'%</div></div>').join("")+'</div>';
   // ---- bracket
-  const bsum=f=>{let a=0;PP.BS.forEach((s,b)=>{if(f(s))a+=s.w*R.bS[b]});return a};
-  const tot=bsum(()=>true)||1,isLive=b=>R.bcW[b]+R.bcT[b]>0;
+  const bsum=f=>{let a=0;PP.BS.forEach((s,b)=>{if(f(s))a+=s.w*bSx[b]});return a};
+  const tot=bsum(()=>true)||1,isLive=b=>bCx[b]>0;
   const chTeams=[...new Set(PP.BS.map(s=>s.ch))];
   const ch=chTeams.map(t=>({t,s:bsum(s=>s.ch===t)/tot,dead:!PP.BS.some((s,b)=>s.ch===t&&isLive(b))})).sort((a,b)=>b.s-a.s);
   const deadCh=ch.filter(x=>x.dead),liveCh=ch.filter(x=>!x.dead&&x.s>=.01);
@@ -652,26 +717,27 @@ function pvRender(){
   if(deadCh.length||liveCh.length||qfRows.length){
     h+='<h2>Bracket</h2><div class="pvc">';
     if(deadCh.length)h+='<div class="pvrow"><span class="pvx">'+pvIc("x","c-r")+'</span><div class="pvm"><b>'+deadCh.map(x=>esc(x.t)).join(" or ")+' wins the title</b><small>That ends it. Everyone who picked '+(deadCh.length>1?'them':'it')+' gains too much on you.</small></div></div>';
-    qfRows.forEach(r=>{h+='<div class="pvrow"><span class="pvx">'+(r.strong?pvIc("check","c-g"):'<i class="pvdash"></i>')+'</span><div class="pvm"><b>'+(r.strong?esc(r.best.t)+' over '+esc(r.oth.t):esc(r.best.t)+' vs '+esc(r.oth.t))+'</b><small>'+(r.strong?'Quarter-final · '+Math.round(r.best.s*100)+'% of your paths':'Quarter-final · either way')+'</small></div></div>'});
+    qfRows.forEach(r=>{h+='<div class="pvrow"><span class="pvx">'+(r.strong?pvIc("check","c-g"):'<i class="pvdash"></i>')+'</span><div class="pvm"><b>'+(r.strong?esc(r.best.t)+' over '+esc(r.oth.t):esc(r.best.t)+' vs '+esc(r.oth.t))+'</b><small>Quarter-final \u00b7 '+(r.strong?Math.round(r.best.s*100)+'% of your paths':'either way')+'</small></div></div>'});
     if(liveCh.length)h+='<p class="pvs2" style="margin-top:10px">Best champions for you</p>'+liveCh.slice(0,4).map(x=>'<div class="pvrow"><div class="pvm"><b>'+esc(x.t)+'</b>'+(P.players[ME][4]===x.t?'<small>your pick</small>':'')+'</div><div class="pvd">'+Math.round(x.s*100)+'%'+meter(x.s)+'</div></div>').join("");
     h+='</div>'}
   if(low.length)h+='<h2>Barely matters</h2><div class="pvc"><div class="pvpills">'+low.map(r=>'<span>'+esc(r.t)+'</span>').join("")+'</div></div>';
   // ---- rivals
-  if(keyR.length&&alive){
-    h+='<h2>Who you\u2019re chasing</h2>';
-    keyR.slice(0,5).forEach(k=>{
-      const gap=S[k].tot-S[ME].tot,spl=rows.filter(r=>+P.players[k][1][r.i]!==+P.players[ME][1][r.i]);
+  if(keyR.length){
+    h+='<h2>'+(T==="first"?'Who you\u2019re chasing':'Who\u2019s around you')+'</h2>';
+    keyR.slice(0,T==="first"?5:6).forEach(k=>{
+      const gap=S[k].tot-me,spl=rows.filter(r=>+P.players[k][1][r.i]!==+P.players[ME][1][r.i]);
       let mx=-99,mn=99;PP.BS.forEach((s,b)=>{const d=I.B[b*N+ME]-I.B[b*N+k];if(d>mx)mx=d;if(d<mn)mn=d});
       const sameB=mx===0&&mn===0,cc=gap>0?"r":gap<0?"g":"y";
       h+='<div class="pvc pvrv"><div class="pvt"><b>'+esc(nm(k))+'</b><span class="pvn2 c-'+cc+'">'+(gap>0?gap+' ahead':gap<0?(-gap)+' behind':'tied')+'</span></div>'+
         '<p class="pvp">'+(gap>0?'Gain '+gap+' on them to tie, more than '+gap+' to pass.':gap<0?'They pass you if they gain more than '+(-gap)+' on you.':'Whoever gains on the other first wins.')+'</p>'+
-        '<div class="pvl">'+pvIc("split")+'<span>'+(spl.length?'<b>'+spl.length+' game'+(spl.length>1?'s':'')+' split</b> ('+spl.map(r=>esc(SH[r.t]||r.t)).join(", ")+'). Win one: +2 on them. Lose one: −2.':'Same side in every game left. Nothing can change.')+'</span></div>'+
+        '<div class="pvl">'+pvIc("split")+'<span>'+(spl.length?'<b>'+spl.length+' game'+(spl.length>1?'s':'')+' split</b> ('+spl.map(r=>esc(SH[r.t]||r.t)).join(", ")+'). Win one: +2 on them. Lose one: \u22122.':'Same side in every game left. Nothing can change.')+'</span></div>'+
         '<div class="pvl">'+pvIc("bracket")+'<span>'+(sameB?'<b>Same bracket</b> as you, so it can\u2019t move the gap.':'<b>Bracket:</b> you can gain up to '+Math.max(mx,0)+', they can gain up to '+Math.max(-mn,0)+'.')+'</span></div>'+
         '<div class="pvl">'+pvIc("scale")+'<span><b>Tiebreak:</b> '+pvTb(ME,k)+'</span></div></div>'});
   }
-  h+='<p class="note">Odds assume every game is a coin flip (about a 5% push on whole-number spreads) and a title game total near 58 points. Real odds differ, but who has to win what does not. Tiebreak is closest to the title game\u2019s total points. This updates itself as games finish.</p>';
+  h+='<p class="note">Odds assume every game is a coin flip (about a 5% push on whole-number spreads) and a title game total near 58 points. A tie on points goes to the closest title game total. Real odds differ, but who has to win what does not. This updates itself as games finish.</p>';
   v.innerHTML=h;
 }
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pvt]");if(b&&b.dataset.pvt!==PVT){PVT=b.dataset.pvt;pvRender()}});
 // PV-UI-END
 
 // ---------- game detail ----------
